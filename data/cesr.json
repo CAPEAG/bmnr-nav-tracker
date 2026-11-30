@@ -8,8 +8,8 @@
   "index_page": "https://indices.coindesk.com/indices/cesr-composite-ether-staking-rate",
   "script": "node scripts/fetch-cesr.mjs"
  },
- "fetched": "2026-11-27T18:34:34.497Z",
- "source_last_modified": "Thu, 26 Nov 2026 21:00:13 GMT",
+ "fetched": "2026-11-30T13:51:43.836Z",
+ "source_last_modified": "Sun, 29 Nov 2026 21:00:13 GMT",
  "days": [
   {
    "date": "2025-07-01",
@@ -3094,6 +3094,24 @@
    "total_rate": 0.02512065,
    "consensus_rewards_rate": 0.02456371,
    "block_rewards_rate": 0.00055694
+  },
+  {
+   "date": "2026-11-27",
+   "total_rate": 0.02532248,
+   "consensus_rewards_rate": 0.02467847,
+   "block_rewards_rate": 0.00064401
+  },
+  {
+   "date": "2026-11-28",
+   "total_rate": 0.02506161,
+   "consensus_rewards_rate": 0.02451362,
+   "block_rewards_rate": 0.00054799
+  },
+  {
+   "date": "2026-11-29",
+   "total_rate": 0.02525403,
+   "consensus_rewards_rate": 0.02452813,
+   "block_rewards_rate": 0.0007259
   }
  ]
 }
