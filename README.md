@@ -33,6 +33,7 @@ The share-count model is **backtested out-of-sample** against every official cou
 | `assets/calc.js` | NAV / mNAV / valuation formulas (shared by the page and the build script). |
 | `data/releases.json` | **Official weekly inputs**, one entry per Bitmine holdings release since Jul 14, 2025 (ETH, ETH acquired, release ETH price, staked ETH, stated 7-day yield or CESR, BTC, cash (& marketable securities), Eightco and Beast stakes, buybacks, RSU/acquisition shares, disclosed investments (`investments_usd`), disclosed non-common proceeds, 8-K / X links). Also the disclosed cumulative buyback total. |
 | `data/checkpoints.json` | **Official share counts** (10-Q balance sheets and cover pages) with links, ATM sales disclosed between them, and the 10-Q cash-flow figures used for the backtest and the cash-source analysis. |
+| `data/dividends.json` | Common cash dividends and the BMNP preferred payment schedule (dates, per-share amounts, sources). Used for NAV liabilities and for actual BMNP cash paid in the share model. |
 | `data/backtest.json` | **Generated** out-of-sample backtest (models v1, v2, v3, v3 walk-forward + sensitivity variants) per interval, the 10-Q ETH price per quarter (`eth_price`), plus component diagnostics. |
 | `data/cesr.json` | **CESR check**: daily CESR® (Composite Ether Staking Rate: mean annualized yield of all eligible Ethereum validators, consensus rewards + priority fees; administered by Quatrefoil Data Services, calculated by CoinDesk Indices) since Jul 1, 2025, from the public file behind quatrefoildata.com's chart (`https://cdn.quatrefoildata.com/cesr/data.json`, no key), with fetch time. Written by `scripts/fetch-cesr.mjs`; the build averages it over each release window. |
 | `data/weekly-prices.json` | Frozen market data per week (avg ETH, BTC close, BMNR avg/min/max/close) so past weeks don't drift. |
@@ -46,7 +47,7 @@ The share-count model is **backtested out-of-sample** against every official cou
 | `data/onchain-wallets.json` / `data/onchain-check.json` | Bitmine-attributed wallets (with evidence) and the weekly wallet-based ETH-price cross-check written by `scripts/onchain-check.mjs`. |
 | `data/onchain-purchases.json` | Bitmine-linked on-chain ETH receipts posted by trackers (Lookonchain etc.) — cross-check only, see below. |
 | `test/`, `package.json` | `npm test`: unit tests for `calc.js` / `model.mjs`, build and reconciliation checks (see Tests). |
-| `scripts/build-history.mjs` | Rebuilds `history.json` (incl. the weekly accretion check and frozen intraday regular-hours mNAV ranges), `backtest.json`, `holdings.json`, `valuation.json → derived`, `daily-prices.json` and `intraday-prices.json` from `releases.json` + `checkpoints.json`. |
+| `scripts/build-history.mjs` | Rebuilds `history.json` (incl. the weekly accretion check and frozen intraday regular-hours mNAV ranges), `backtest.json`, `holdings.json`, `valuation.json → derived`, `daily-prices.json` and `intraday-prices.json` from `releases.json` + `checkpoints.json` + `dividends.json`. |
 | `scripts/add-week.mjs` | Appends one release to `releases.json` and runs the build. |
 | `scripts/fetch-prices.mjs` | Price fetcher used by the Action (backup feed). |
 | `.github/workflows/prices.yml` | Cron every 15 min 13:00–21:59 UTC Mon–Fri (+ hourly pre/after-hours) and manual dispatch; commits only when prices changed. |
@@ -80,7 +81,7 @@ The share-count model is **backtested out-of-sample** against every official cou
 ## NAV formulas
 
 * Full NAV (gross) = ETH×ETHUSD + BTC×BTCUSD + cash & marketable securities + Eightco stake (100,655,143 ORBS shares × price) + Beast stake ($186.0M filed carrying value: $180.0M cash + $6.0M capitalized costs; the releases' $180M is the cash part) + other assets from the latest filing (from Aug 30, 2026: $8.347M other cost-method investments + $1.615M other digital assets, 10-K). Rule: any balance-sheet asset the weekly releases don't cover is added at its filed carrying value until the next filing; goodwill/intangibles (MAVAN, valued separately) and operating assets are not.
-* **NAV net of preferred** = Full NAV − BMNP liquidation preference ($350M = 3.5M × $100) − debt (none disclosed) − filed balance-sheet liabilities (latest balance sheet on/before each week, with the CVI warrant liability revalued at that BMNR price; $33.737M filed from Aug 30, 2026; see below). This is the headline NAV/share and mNAV (top cards, highlighted row, history and charts from Jun 10, 2026).
+* **NAV net of preferred** = Full NAV − BMNP liquidation preference ($350M = 3.5M × $100) − debt (none disclosed) − filed balance-sheet liabilities (latest balance sheet on/before each week, with the CVI warrant liability revalued at that BMNR price; $33.737M filed from Aug 30, 2026; see below) − declared unpaid common cash dividends − unpaid accumulated BMNP Regular Dividends (daily 30/360 accrual; see Dividends). This is the headline NAV/share and mNAV (top cards, highlighted row, history and charts from Jun 10, 2026).
 * Crypto/Cash NAV = ETH + BTC + cash; ETH-only NAV = ETH
 * EV ÷ NAV ex cash = (BMNR price × per-share basis + preferred + debt − cash) ÷ (Full NAV − cash); no per-share figure
 * **Per-share basis** = estimated shares outstanding + in-the-money equity-classified warrants by the treasury-stock method at that
@@ -97,7 +98,32 @@ The share-count model is **backtested out-of-sample** against every official cou
 Stated Amount and stays fixed at $100 until Bitmine executes any follow-on sale of Series A shares (none on EDGAR); after
 that it resets daily to the greatest of $100, the last sale price (if Bitmine sold in the prior 10 trading days) and the
 10-day average price. Optional redemption (Bitmine's choice): 110% of $100 ($385M) until Dec 10, 2027, 105% until
-Jun 10, 2029, then 100%, plus accrued dividends. Dividends are cumulative, paid weekly.
+Jun 10, 2029, then 100%, plus accrued dividends. The $350M stated amount is deducted once; unpaid accumulated Regular
+Dividends are deducted separately (below). Dividends are cumulative, paid weekly in arrears every Friday, or the next
+Business Day if Friday is not a Business Day.
+
+**Dividends** (`data/dividends.json`):
+
+* **Common cash dividends.** Deducted as a liability from the declaration date until (but not including) the payable date.
+  After payment the release's cash already reflects it, so the liability is dropped and is never counted twice. The only
+  common dividends since the DAT start (Jul 14, 2025) are two $0.01/share payments: declared Nov 21, 2025 (Board approved
+  Nov 19), record Dec 8, payable Dec 29, 2025, on 425,841,924 shares = $4,258,419.24
+  ([FY2025 earnings 8-K, Ex. 99.1](https://www.sec.gov/Archives/edgar/data/1829311/000149315225024555/ex99-1.htm);
+  [10-Q Nov 30, 2025](https://www.sec.gov/Archives/edgar/data/1829311/000149315226002084/form10-q.htm) subsequent events);
+  and declared Nov 25, 2026, record Dec 8, payable Dec 29, 2026
+  ([8-K / Ex. 99.1 Nov 25, 2026](https://www.sec.gov/Archives/edgar/data/1829311/000149315226054131/ex99-1.htm)).
+  The 2026 record-date share count has not been filed; the model uses that week's estimated outstanding shares
+  (626,451,021 official on Nov 4, 2026, still the Dec 6 estimate) until a filing gives the count.
+* **BMNP preferred dividends.** Accrue daily at 9.50% per annum on the $100 Stated Amount, 360-day year of twelve 30-day
+  months (US 30/360 / NASD), from the later of issuance (Jun 10, 2026) or the last payment date on or before the snapshot,
+  to the snapshot date — unpaid accumulated Regular Dividends under the CoD (liquidation preference = stated amount plus
+  accumulated unpaid Regular Dividends). After the last disclosed payment the model keeps accruing at the same rate until
+  the next declaration. Declared future installments are not added in full (that would double-count the same period).
+  The cash model charges the actual installment paid in the week (payable in (prior as-of, this as-of]), not a flat
+  $646,450/week; operating cash opex stays separate. The schedule (41 payments through Mar 26, 2027) is taken from the
+  Jun 12, Jun 18, Jun 22, Aug 14 and Dec 7, 2026 8-Ks. Div #3 (pay Jul 6, 2026, $0.2639/share) is reconstructed from the
+  CoD Friday-or-next-business-day rule (Jul 3, 2026 was Independence Day observed) and is flagged; it is required for the
+  FY2026 10-K preferred dividends paid ($7,296K) to match installments #1–#11.
 
 **Liabilities**: every weekly snapshot deducts total liabilities from the latest filed balance sheet on or before it, held at the filed value until the next filing (`holdings.json → book_values.history`, then `book_values.liabilities`). The table shows filed totals; the CVI warrant line in each is replaced by the weekly Black-Scholes value (see Warrants):
 
@@ -270,8 +296,8 @@ Between anchors, for each weekly release *t* (window = day after the previous as
 | Disclosed investments | cash for non-ETH investments (Beast $186M wk of Jan 25 = $180.0M cash + $6.0M capitalized costs per the 10-Q, Note 6 — the release said "$200 million"; the other $20M is an unexercised side-letter right for Beast to sell more preferred; Eightco ~$80M wk of Mar 15; Pier Two ~$6M wk of Mar 29) |
 | Option book (not modeled) | Bitmine writes and buys ETH options: premiums received are a cash source, premiums paid and collateral posted are uses. FY2026 (10-K cash-flow statement): premiums paid $125.3M, received $121.4M; net loss on derivative contracts $143.7M. No open derivative contracts at August 31, 2026 and no separate option-collateral line for the year. Weekly values are still unknown, so the model leaves them out (they land in the share-funded amount). |
 | Award shares | RSU/award shares from Form 4s in their week, net of shares withheld for tax (`other_shares_issued`): Jan 23 board grants +442,463; Apr 7 officers +9,577; quarterly director vests 22,620 (Apr 23, Jul 23, Oct 23); Tsang +142 (Apr 23, Jul 23), +2,504 (Jun 30), +2,482 (Sep 30), −10 (Oct 23). Unvested RSUs/options excluded. |
-| Operating cash burn | `$1,969,051/week` = Dec 2025–Aug 2026 net operating cash flow (−$76.793M ÷ 39; FY2026 10-K − Sep–Nov 10-Q; was $2,278,000 on Dec–May) **plus** `$646,450/week` BMNP dividends from Jun 10, 2026; prorated by days |
-| Cash shortfall | `spending − cash drop − disclosed non-common proceeds (BMNP $273.8M)`, spending = ETH cost + other digital-asset cash + buyback cost + investments + operating burn. Negative = surplus. |
+| Operating cash burn | `$1,969,051/week` = Dec 2025–Aug 2026 net operating cash flow (−$76.793M ÷ 39; FY2026 10-K − Sep–Nov 10-Q; was $2,278,000 on Dec–May), prorated by days. BMNP dividends are a separate cash use: the actual installment paid in the week (`data/dividends.json`), not a flat $646,450/week. |
+| Cash shortfall | `spending − cash drop − disclosed non-common proceeds (BMNP $273.8M)`, spending = ETH cost + other digital-asset cash + buyback cost + investments + operating burn + BMNP dividends paid that week. Negative = surplus. |
 | Surplus carry-forward | a surplus offsets the next weeks' shortfalls for at most **3 weeks** and **$5M in total** (oldest used first; anything older or above the cap is dropped). Noise-sized on purpose: cash in releases is rounded to the nearest $1M since Jan 4, 2026, and the ETH price assumption alone is ±1% (≈ ±$0.2M/week at current purchase sizes). |
 | Funded by share sales (est.) | `max(0, shortfall − surplus used)`. **Aug 23 – Sep 20, 2026 (‡ on the site)**: cash rose $78M → $714M with no disclosed raise — funding source undisclosed, modeled as ATM equity. The FY2026 10-K shows $545.1M of cash at August 31 (vs $541M in the August 30 release) and no debt. Subsequent events do not identify a post-year-end financing; the cover page increased from 613,267,022 at year-end to 626,451,021 as of November 4, 2026 (+13,183,999), consistent with ongoing ATM sales. |
 | Est. shares issued | `funded ÷ window average BMNR close` |
@@ -473,7 +499,7 @@ checks the Oct 25 share count and range, the v3 backtest summary, the held-out f
 
 * **ORBS** = Eightco Holdings (NASDAQ: ORBS) **stock** — not the "Orbs" crypto token on CoinGecko. 100,655,143 shares per
   Bitmine's 10-Q; weekly snapshots use the reported $ value, the live page uses shares × live price.
-* Beast Industries is carried at its $186.0M filed carrying value (10-K; the releases' $180M excludes $6.0M of capitalized costs); $9.96M of other balance-sheet assets are included from Aug 30, 2026. The BMNP preferred is deducted at its $350M liquidation preference; filed liabilities are deducted every week from the balance sheet in effect ($33.737M from Aug 30, 2026; see NAV formulas).
+* Beast Industries is carried at its $186.0M filed carrying value (10-K; the releases' $180M excludes $6.0M of capitalized costs); $9.96M of other balance-sheet assets are included from Aug 30, 2026. The BMNP preferred is deducted at its $350M liquidation preference plus unpaid accumulated Regular Dividends (daily 30/360); declared unpaid common cash dividends are deducted until paid; filed liabilities are deducted every week from the balance sheet in effect ($33.737M from Aug 30, 2026; see NAV formulas).
 * GitHub cron schedules can run late or be skipped under load, which is why stock prices are fetched live from CNBC; the page always shows each price's timestamp and source.
 
 Not investment advice.

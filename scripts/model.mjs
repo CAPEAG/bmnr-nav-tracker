@@ -43,8 +43,9 @@ export function weekFlows(wk, i, P, kBuyback = 1) {
   const bbPrice = cur.buyback_shares ? cur.buyback_price ?? px.bmnr_avg * kBuyback : null;
   const bbCost = cur.buyback_shares ? cur.buyback_shares * bbPrice : 0;
   const cashChange = cur.cash_usd - prev.cash_usd;
-  const bmnp = P.bmnp_start && cur.as_of > P.bmnp_start ? P.bmnp_weekly : 0;
-  const opex = (P.opex_weekly + bmnp) * days / 7;
+  // BMNP preferred dividends: actual cash paid in this week when P.bmnpPaid is set; otherwise the legacy flat weekly rate (unit tests).
+  const bmnp = P.bmnpPaid ? P.bmnpPaid(prev.as_of, cur.as_of) : (P.bmnp_start && cur.as_of > P.bmnp_start ? P.bmnp_weekly * days / 7 : 0);
+  const opex = P.opex_weekly * days / 7 + bmnp;
   const investments = P.include_investments ? cur.investments_usd || 0 : 0;
   const inflows = cur.disclosed_proceeds_usd || 0;
   // other digital-asset cash disclosed in a 10-Q (settlement timing etc.), P.extraCash(i) → { usd, what }

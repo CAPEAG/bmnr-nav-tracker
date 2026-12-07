@@ -179,8 +179,7 @@
     "buyback_price_calibration_k": 1.0049,
     "weekly_cash_opex_usd": 1969051,
     "weekly_cash_opex_source": "Net operating cash outflow Dec 1, 2025 – Aug 31, 2026 = FY2026 operating cash flow (−$305.149M, 10-K) − Sep–Nov (−$228.356M, 10-Q Nov 30, 2025) = −$76.793M over 39 weeks = $1,969,051/wk. Same rule as before (treasury-era operating cash flow), now with the Jun–Aug quarter (−$17.557M). Already net of interest income and cash service revenue. Previously $2,278,000 (Dec–May, 26 weeks). (v1 used $3,257,538 = Mar–May G&A − SBC + cost of sales ÷ 13.)",
-    "bmnp_weekly_dividend_usd": 646450,
-    "bmnp_weekly_dividend_source": "3,500,000 BMNP shares (June 10, 2026 offering) × $0.1847 regular weekly dividend (dividend schedule, 8-K Aug 14, 2026).",
+    "bmnp_weekly_dividend_source": "The cash model charges actual BMNP payments in the week they are paid (data/dividends.json), not this flat $646,450/week regular installment.",
     "opex_high_multiplier": 2,
     "issue_price": "average BMNR daily close over the week (range bounds use the week's highest / lowest close)",
     "purchase_price": "Per week: 'disclosed' = the week's average daily ETH price × that fiscal quarter's 10-Q factor (cost of ETH purchased ÷ units ÷ purchase-weighted weekly average); 'assumed' (weeks after the last filed quarter) = weekly average × the factor pooled over all filed quarters, range ± eth_price_uncertainty. See checkpoints.json → eth_cost_quarterly and backtest.json → eth_price.",
@@ -199,7 +198,8 @@
     "use_onchain_price_source": "On-chain tracker transfers (data/onchain-purchases.json) are settlement withdrawals valued at spot by the trackers; pricing tracked weeks with them made the Dec 2025–May 2026 quarterly ETH cost less accurate than the weekly average, so they are shown as a cross-check only.",
     "carry_weeks": 3,
     "carry_max_usd": 5000000,
-    "staking_lag_basis": "Lag 5 chosen because it reproduces the 10-K's ETH received from staking best: modeled 55,132 vs 53,877 actual for Sep 2025–Aug 2026 (+2.3%); lag 4 was +7.3%, lag 6 −2.7%. Chosen on the staking units, not on the share backtest."
+    "staking_lag_basis": "Lag 5 chosen because it reproduces the 10-K's ETH received from staking best: modeled 55,132 vs 53,877 actual for Sep 2025–Aug 2026 (+2.3%); lag 4 was +7.3%, lag 6 −2.7%. Chosen on the staking units, not on the share backtest.",
+    "bmnp_weekly_dividend_usd": 646450
   },
   "snapshots": [
     {
@@ -3799,7 +3799,8 @@
       },
       "preferred_usd": 0,
       "debt_usd": 0,
-      "liabilities_usd": 167045195,
+      "liabilities_usd": 171303614.24,
+      "common_dividend_payable_usd": 4258419.24,
       "liabilities_ex_cvi_usd": 102256000,
       "liabilities_filed_usd": 359083000,
       "cvi_warrant": {
@@ -3837,25 +3838,25 @@
       "per_share_shares": 389257947,
       "nav": {
         "full": 11163017400,
-        "net": 10995972205,
+        "net": 10991713786,
         "crypto": 11125017400,
         "eth": 10308350840,
         "ev": 9320706619,
         "nav_ex_cash": 10363017400
       },
-      "nav_per_share": 28.25,
+      "nav_per_share": 28.24,
       "nav_per_share_gross": 28.68,
       "nav_per_share_all": {
         "full": 28.68,
-        "net": 28.25,
+        "net": 28.24,
         "crypto": 28.58,
         "eth": 26.48
       },
-      "mnav": 0.92,
+      "mnav": 0.921,
       "mnav_gross": 0.907,
       "mnav_all": {
         "full": 0.907,
-        "net": 0.92,
+        "net": 0.921,
         "crypto": 0.91,
         "eth": 0.982,
         "ev_to_nav_ex_cash": 0.899
@@ -3876,8 +3877,8 @@
           "staking": 0,
           "other": -0.0039,
           "total": -0.001,
-          "actual_change": -2.38,
-          "market": -2.379
+          "actual_change": -2.39,
+          "market": -2.389
         },
         "eth_per_share": {
           "capital": -0.000157743,
@@ -3983,7 +3984,8 @@
       },
       "preferred_usd": 0,
       "debt_usd": 0,
-      "liabilities_usd": 235792857,
+      "liabilities_usd": 240051276.24,
+      "common_dividend_payable_usd": 4258419.24,
       "liabilities_ex_cvi_usd": 137128000,
       "liabilities_filed_usd": 235743000,
       "cvi_warrant": {
@@ -4021,25 +4023,25 @@
       "per_share_shares": 411108260,
       "nav": {
         "full": 12144658112,
-        "net": 11908865255,
+        "net": 11904606836,
         "crypto": 12108658112,
         "eth": 11209308992,
         "ev": 12733905582,
         "nav_ex_cash": 11262658112
       },
-      "nav_per_share": 28.97,
+      "nav_per_share": 28.96,
       "nav_per_share_gross": 29.54,
       "nav_per_share_all": {
         "full": 29.54,
-        "net": 28.97,
+        "net": 28.96,
         "crypto": 29.45,
         "eth": 27.27
       },
-      "mnav": 1.143,
+      "mnav": 1.144,
       "mnav_gross": 1.121,
       "mnav_all": {
         "full": 1.121,
-        "net": 1.143,
+        "net": 1.144,
         "crypto": 1.124,
         "eth": 1.215,
         "ev_to_nav_ex_cash": 1.131
@@ -4051,17 +4053,17 @@
       "accretion": {
         "basis": "estimate (week re-anchored to an official filed count; ATM issuance from the model)",
         "reanchor": true,
-        "nav_per_share_before": 29.8795,
+        "nav_per_share_before": 29.8685,
         "atm_shares": 11954700,
         "mnav_at_issue": 1.045,
         "usd_per_share": {
-          "issuance": 0.0391,
+          "issuance": 0.0395,
           "buybacks": 0,
           "staking": 0,
           "other": -0.0032,
-          "total": 0.036,
+          "total": 0.0363,
           "actual_change": 0.72,
-          "market": 0.684
+          "market": 0.6837
         },
         "eth_per_share": {
           "capital": -0.000038184,
@@ -4163,7 +4165,8 @@
       },
       "preferred_usd": 0,
       "debt_usd": 0,
-      "liabilities_usd": 114296987,
+      "liabilities_usd": 118555406.24,
+      "common_dividend_payable_usd": 4258419.24,
       "liabilities_ex_cvi_usd": 12128000,
       "liabilities_filed_usd": 110743000,
       "cvi_warrant": {
@@ -4201,17 +4204,17 @@
       "per_share_shares": 428146728,
       "nav": {
         "full": 13185528003,
-        "net": 13071231016,
+        "net": 13066972597,
         "crypto": 13149528003,
         "eth": 12132081189,
         "ev": 13582677551,
         "nav_ex_cash": 12185528003
       },
-      "nav_per_share": 30.53,
+      "nav_per_share": 30.52,
       "nav_per_share_gross": 30.8,
       "nav_per_share_all": {
         "full": 30.8,
-        "net": 30.53,
+        "net": 30.52,
         "crypto": 30.71,
         "eth": 28.34
       },
@@ -4231,17 +4234,17 @@
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 29.3806,
+        "nav_per_share_before": 29.3702,
         "atm_shares": 17024276,
-        "mnav_at_issue": 1.122,
+        "mnav_at_issue": 1.123,
         "usd_per_share": {
-          "issuance": 0.1439,
+          "issuance": 0.1443,
           "buybacks": 0,
           "staking": 0,
           "other": 0.0045,
-          "total": 0.1483,
+          "total": 0.1488,
           "actual_change": 1.56,
-          "market": 1.4117
+          "market": 1.4112
         },
         "eth_per_share": {
           "capital": -0.000042514,
@@ -4353,7 +4356,8 @@
       },
       "preferred_usd": 0,
       "debt_usd": 0,
-      "liabilities_usd": 117039689,
+      "liabilities_usd": 121298108.24,
+      "common_dividend_payable_usd": 4258419.24,
       "liabilities_ex_cvi_usd": 12128000,
       "liabilities_filed_usd": 110743000,
       "cvi_warrant": {
@@ -4391,17 +4395,17 @@
       "per_share_shares": 437271271,
       "nav": {
         "full": 13250223052,
-        "net": 13133183363,
+        "net": 13128924944,
         "crypto": 13212223052,
         "eth": 12195203540,
         "ev": 14243276503,
         "nav_ex_cash": 12250223052
       },
-      "nav_per_share": 30.03,
+      "nav_per_share": 30.02,
       "nav_per_share_gross": 30.3,
       "nav_per_share_all": {
         "full": 30.3,
-        "net": 30.03,
+        "net": 30.02,
         "crypto": 30.22,
         "eth": 27.89
       },
@@ -4421,17 +4425,17 @@
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 31.0973,
+        "nav_per_share_before": 31.0873,
         "atm_shares": 9113068,
         "mnav_at_issue": 1.214,
         "usd_per_share": {
-          "issuance": 0.1392,
+          "issuance": 0.1394,
           "buybacks": 0,
           "staking": 0,
           "other": 0.0024,
-          "total": 0.1416,
+          "total": 0.1418,
           "actual_change": -0.5,
-          "market": -0.6416
+          "market": -0.6418
         },
         "eth_per_share": {
           "capital": 0.000042698,
@@ -4542,7 +4546,8 @@
       },
       "preferred_usd": 0,
       "debt_usd": 0,
-      "liabilities_usd": 97544556,
+      "liabilities_usd": 101802975.24,
+      "common_dividend_payable_usd": 4258419.24,
       "liabilities_ex_cvi_usd": 12128000,
       "liabilities_filed_usd": 110743000,
       "cvi_warrant": {
@@ -4580,17 +4585,17 @@
       "per_share_shares": 447346911,
       "nav": {
         "full": 13210705138,
-        "net": 13113160582,
+        "net": 13108902163,
         "crypto": 13178705138,
         "eth": 12161591442,
         "ev": 13028799136,
         "nav_ex_cash": 12210705138
       },
-      "nav_per_share": 29.31,
+      "nav_per_share": 29.3,
       "nav_per_share_gross": 29.53,
       "nav_per_share_all": {
         "full": 29.53,
-        "net": 29.31,
+        "net": 29.3,
         "crypto": 29.46,
         "eth": 27.19
       },
@@ -4610,17 +4615,17 @@
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 28.936,
+        "nav_per_share_before": 28.9262,
         "atm_shares": 10130166,
         "mnav_at_issue": 1.047,
         "usd_per_share": {
-          "issuance": 0.0308,
+          "issuance": 0.0311,
           "buybacks": 0,
           "staking": 0,
           "other": 0.0016,
-          "total": 0.0324,
+          "total": 0.0326,
           "actual_change": -0.72,
-          "market": -0.7524
+          "market": -0.7526
         },
         "eth_per_share": {
           "capital": 0.000012352,
@@ -4733,7 +4738,8 @@
       },
       "preferred_usd": 0,
       "debt_usd": 0,
-      "liabilities_usd": 81637345,
+      "liabilities_usd": 85895764.24,
+      "common_dividend_payable_usd": 4258419.24,
       "liabilities_ex_cvi_usd": 12128000,
       "liabilities_filed_usd": 110743000,
       "cvi_warrant": {
@@ -4771,17 +4777,17 @@
       "per_share_shares": 452005212,
       "nav": {
         "full": 13157698164,
-        "net": 13076060819,
+        "net": 13071802400,
         "crypto": 13134698164,
         "eth": 12117827700,
         "ev": 11796267538,
         "nav_ex_cash": 12157698164
       },
-      "nav_per_share": 28.93,
+      "nav_per_share": 28.92,
       "nav_per_share_gross": 29.11,
       "nav_per_share_all": {
         "full": 29.11,
-        "net": 28.93,
+        "net": 28.92,
         "crypto": 29.06,
         "eth": 26.81
       },
@@ -4801,17 +4807,17 @@
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 29.091,
+        "nav_per_share_before": 29.0815,
         "atm_shares": 4716809,
         "mnav_at_issue": 1.019,
         "usd_per_share": {
-          "issuance": 0.0057,
+          "issuance": 0.0058,
           "buybacks": 0,
           "staking": 0,
           "other": -0.0017,
-          "total": 0.004,
+          "total": 0.0041,
           "actual_change": -0.38,
-          "market": -0.384
+          "market": -0.3841
         },
         "eth_per_share": {
           "capital": 0.000002092,
@@ -4990,17 +4996,17 @@
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 29.9307,
+        "nav_per_share_before": 29.9213,
         "atm_shares": 780151,
-        "mnav_at_issue": 0.957,
+        "mnav_at_issue": 0.958,
         "usd_per_share": {
           "issuance": -0.0022,
           "buybacks": 0,
           "staking": 0,
           "other": -0.0023,
           "total": -0.0045,
-          "actual_change": 2.22,
-          "market": 2.2245
+          "actual_change": 2.23,
+          "market": 2.2345
         },
         "eth_per_share": {
           "capital": 0.000056713,
@@ -9179,20 +9185,20 @@
       "cash_prev": 247000000,
       "cash": 502000000,
       "cash_change": 255000000,
-      "est_cash_opex": 2615501,
+      "est_cash_opex": 1969051,
       "investments": 0,
       "disclosed_proceeds": 273800000,
-      "est_spending": 130177941,
-      "cash_shortfall": 111377941,
+      "est_spending": 129531491,
+      "cash_shortfall": 110731491,
       "cash_shortfall_range": [
         108762440,
-        113993442
+        112700542
       ],
       "surplus_from_prior": 0,
-      "funded_by_shares": 111377941,
+      "funded_by_shares": 110731491,
       "funded_by_shares_range": [
         108762440,
-        113993442
+        112700542
       ],
       "surplus_carried_out": 0,
       "assumed_issue_price": 16.264,
@@ -9200,16 +9206,16 @@
         15.64,
         16.85
       ],
-      "est_shares_issued": 6848127,
+      "est_shares_issued": 6808380,
       "est_shares_issued_range": [
         6454744,
-        7288583
+        7205917
       ],
       "other_shares_issued": 0,
-      "shares_outstanding": 588058253,
+      "shares_outstanding": 588018505,
       "shares_outstanding_range": [
         587449017,
-        588779493
+        588696827
       ],
       "shares_basis": "estimate",
       "shares_anchor": {
@@ -9229,7 +9235,8 @@
       },
       "preferred_usd": 350000000,
       "debt_usd": 0,
-      "liabilities_usd": 28809238,
+      "liabilities_usd": 29178682.44,
+      "bmnp_dividends_accrued_usd": 369444.44,
       "liabilities_ex_cvi_usd": 28041000,
       "liabilities_filed_usd": 30128000,
       "cvi_warrant": {
@@ -9264,13 +9271,13 @@
         }
       ],
       "tsm_shares": 1894558,
-      "per_share_shares": 589952811,
+      "per_share_shares": 589913063,
       "nav": {
         "full": 10453070008,
-        "net": 10074260770,
+        "net": 10073891326,
         "crypto": 10171860008,
         "eth": 9656455372,
-        "ev": 9352139792,
+        "ev": 9351499451,
         "nav_ex_cash": 9951070008
       },
       "nav_per_share": 17.08,
@@ -9290,7 +9297,7 @@
         "eth": 0.984,
         "ev_to_nav_ex_cash": 0.94
       },
-      "eth_per_share": 0.0095582,
+      "eth_per_share": 0.0095588,
       "sec_8k": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226028622/ex99-1.htm",
       "x_post": "https://x.com/BitMNR/status/2066503209691029834",
       "notes": "Cash line is \"total cash & marketable securities\". BMNP 9.50% Series A Perpetual Preferred closed Jun 10: 3,500,000 sh at $80, net proceeds ~$273.8M (non-dilutive to common).",
@@ -9298,24 +9305,24 @@
         "basis": "estimate (v3 model)",
         "reanchor": false,
         "nav_per_share_before": 16.8153,
-        "atm_shares": 6848127,
+        "atm_shares": 6808380,
         "mnav_at_issue": 0.967,
         "usd_per_share": {
           "issuance": -0.0064,
           "buybacks": 0,
           "staking": 0.0068,
-          "other": -0.1329,
-          "total": -0.1325,
+          "other": -0.1318,
+          "total": -0.1314,
           "actual_change": 0.7,
-          "market": 0.8325
+          "market": 0.8314
         },
         "eth_per_share": {
-          "capital": 0.000015018,
+          "capital": 0.000015664,
           "staking": 0.00000397,
           "premium": 6.72e-7,
           "reanchor": 0,
-          "total": 0.00001966,
-          "actual_change": 0.00001966
+          "total": 0.000020306,
+          "actual_change": 0.000020306
         }
       }
     },
@@ -9368,20 +9375,20 @@
       "cash_prev": 502000000,
       "cash": 601000000,
       "cash_change": 99000000,
-      "est_cash_opex": 2615501,
+      "est_cash_opex": 1969051,
       "investments": 0,
       "disclosed_proceeds": null,
-      "est_spending": 91439157,
-      "cash_shortfall": 190439157,
+      "est_spending": 90792707,
+      "cash_shortfall": 189792707,
       "cash_shortfall_range": [
         187823656,
-        193054658
+        191761758
       ],
       "surplus_from_prior": 0,
-      "funded_by_shares": 190439157,
+      "funded_by_shares": 189792707,
       "funded_by_shares_range": [
         187823656,
-        193054658
+        191761758
       ],
       "surplus_carried_out": 0,
       "assumed_issue_price": 16.29,
@@ -9389,16 +9396,16 @@
         15.7,
         17.11
       ],
-      "est_shares_issued": 11690556,
+      "est_shares_issued": 11650872,
       "est_shares_issued_range": [
         10977420,
-        12296475
+        12214125
       ],
       "other_shares_issued": 0,
-      "shares_outstanding": 599748809,
+      "shares_outstanding": 599669378,
       "shares_outstanding_range": [
         598426437,
-        601075968
+        600910952
       ],
       "shares_basis": "estimate",
       "shares_anchor": {
@@ -9418,7 +9425,8 @@
       },
       "preferred_usd": 350000000,
       "debt_usd": 0,
-      "liabilities_usd": 28739271,
+      "liabilities_usd": 29755243.22,
+      "bmnp_dividends_accrued_usd": 1015972.22,
       "liabilities_ex_cvi_usd": 28041000,
       "liabilities_filed_usd": 30128000,
       "cvi_warrant": {
@@ -9453,13 +9461,13 @@
         }
       ],
       "tsm_shares": 1896375,
-      "per_share_shares": 601645184,
+      "per_share_shares": 601565753,
       "nav": {
         "full": 10742410023,
-        "net": 10363670752,
+        "net": 10362654780,
         "crypto": 10445200023,
         "eth": 9831232748,
-        "ev": 9459553263,
+        "ev": 9458271246,
         "nav_ex_cash": 10141410023
       },
       "nav_per_share": 17.23,
@@ -9479,32 +9487,32 @@
         "eth": 0.988,
         "ev_to_nav_ex_cash": 0.933
       },
-      "eth_per_share": 0.0094589,
+      "eth_per_share": 0.0094601,
       "sec_8k": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226029507/ex99-1.htm",
       "x_post": "https://x.com/BitMNR/status/2069077500907425935",
       "notes": "Cash line is \"total cash & marketable securities\".",
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 17.3666,
-        "atm_shares": 11690556,
+        "nav_per_share_before": 17.3672,
+        "atm_shares": 11650872,
         "mnav_at_issue": 0.938,
         "usd_per_share": {
-          "issuance": -0.021,
+          "issuance": -0.0209,
           "buybacks": 0,
           "staking": 0.0071,
-          "other": -0.0036,
-          "total": -0.0175,
+          "other": -0.0025,
+          "total": -0.0163,
           "actual_change": 0.15,
-          "market": 0.1675
+          "market": 0.1663
         },
         "eth_per_share": {
-          "capital": -0.000103826,
-          "staking": 0.000004114,
+          "capital": -0.000103219,
+          "staking": 0.000004115,
           "premium": 4.4e-7,
           "reanchor": 0,
-          "total": -0.000099272,
-          "actual_change": -0.000099272
+          "total": -0.000098665,
+          "actual_change": -0.000098665
         }
       }
     },
@@ -9557,22 +9565,22 @@
       "cash_prev": 601000000,
       "cash": 555000000,
       "cash_change": -46000000,
-      "est_cash_opex": 2615501,
+      "est_cash_opex": 3446832,
       "investments": 0,
       "disclosed_proceeds": null,
-      "est_spending": 43358066,
-      "cash_shortfall": -2641934,
+      "est_spending": 44189397,
+      "cash_shortfall": -1810603,
       "cash_shortfall_range": [
         -5257435,
-        -26433
+        1636228
       ],
       "surplus_from_prior": 0,
       "funded_by_shares": 0,
       "funded_by_shares_range": [
         0,
-        0
+        1636228
       ],
-      "surplus_carried_out": 2641934,
+      "surplus_carried_out": 1810603,
       "assumed_issue_price": 14.378,
       "bmnr_week_range": [
         13.32,
@@ -9581,13 +9589,13 @@
       "est_shares_issued": 0,
       "est_shares_issued_range": [
         0,
-        0
+        122840
       ],
       "other_shares_issued": 0,
-      "shares_outstanding": 599748809,
+      "shares_outstanding": 599669378,
       "shares_outstanding_range": [
         598426437,
-        601075968
+        601033792
       ],
       "shares_basis": "estimate",
       "shares_anchor": {
@@ -9607,7 +9615,8 @@
       },
       "preferred_usd": 350000000,
       "debt_usd": 0,
-      "liabilities_usd": 28298187,
+      "liabilities_usd": 28482909.22,
+      "bmnp_dividends_accrued_usd": 184722.22,
       "liabilities_ex_cvi_usd": 28041000,
       "liabilities_filed_usd": 30128000,
       "cvi_warrant": {
@@ -9642,13 +9651,13 @@
         }
       ],
       "tsm_shares": 1710813,
-      "per_share_shares": 601459622,
+      "per_share_shares": 601380191,
       "nav": {
         "full": 9777828730,
-        "net": 9399530543,
+        "net": 9399345821,
         "crypto": 9510618730,
         "eth": 8943362760,
-        "ev": 7950792481,
+        "ev": 7949715397,
         "nav_ex_cash": 9222828730
       },
       "nav_per_share": 15.63,
@@ -9664,36 +9673,36 @@
       "mnav_all": {
         "full": 0.834,
         "net": 0.868,
-        "crypto": 0.858,
+        "crypto": 0.857,
         "eth": 0.912,
         "ev_to_nav_ex_cash": 0.862
       },
-      "eth_per_share": 0.009504,
+      "eth_per_share": 0.0095053,
       "sec_8k": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226030428/ex99-1.htm",
       "x_post": "https://x.com/BitMNR/status/2071581523115942302",
       "notes": "Cash line is \"total cash & marketable securities\".",
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 16.1523,
+        "nav_per_share_before": 16.1528,
         "atm_shares": 0,
         "mnav_at_issue": 0.89,
         "usd_per_share": {
           "issuance": 0,
           "buybacks": 0,
           "staking": 0.0065,
-          "other": -0.004,
-          "total": 0.0025,
+          "other": -0.0054,
+          "total": 0.0011,
           "actual_change": -1.6,
-          "market": -1.6025
+          "market": -1.6011
         },
         "eth_per_share": {
-          "capital": 0.000040797,
-          "staking": 0.000004144,
+          "capital": 0.000040803,
+          "staking": 0.000004145,
           "premium": 2.17e-7,
           "reanchor": 0,
-          "total": 0.000045159,
-          "actual_change": 0.000045159
+          "total": 0.000045165,
+          "actual_change": 0.000045165
         }
       }
     },
@@ -9738,20 +9747,20 @@
       "cash_prev": 555000000,
       "cash": 527000000,
       "cash_change": -28000000,
-      "est_cash_opex": 2615501,
+      "est_cash_opex": 1969051,
       "investments": 0,
       "disclosed_proceeds": null,
-      "est_spending": 71397692,
-      "cash_shortfall": 43397692,
+      "est_spending": 70751242,
+      "cash_shortfall": 42751242,
       "cash_shortfall_range": [
         40782191,
-        46013193
+        44720293
       ],
-      "surplus_from_prior": 2641934,
-      "funded_by_shares": 40755758,
+      "surplus_from_prior": 1810603,
+      "funded_by_shares": 40940639,
       "funded_by_shares_range": [
         35782191,
-        45986760
+        44720293
       ],
       "surplus_carried_out": 0,
       "assumed_issue_price": 13.905,
@@ -9759,16 +9768,16 @@
         13.31,
         14.36
       ],
-      "est_shares_issued": 2931015,
+      "est_shares_issued": 2944311,
       "est_shares_issued_range": [
         2491796,
-        3455053
+        3359902
       ],
       "other_shares_issued": 2504,
-      "shares_outstanding": 602682327,
+      "shares_outstanding": 602616192,
       "shares_outstanding_range": [
         600920737,
-        604533526
+        604396198
       ],
       "shares_basis": "estimate",
       "shares_anchor": {
@@ -9788,7 +9797,8 @@
       },
       "preferred_usd": 350000000,
       "debt_usd": 0,
-      "liabilities_usd": 28346575,
+      "liabilities_usd": 29177825,
+      "bmnp_dividends_accrued_usd": 831250,
       "liabilities_ex_cvi_usd": 28041000,
       "liabilities_filed_usd": 30128000,
       "cvi_warrant": {
@@ -9823,13 +9833,13 @@
         }
       ],
       "tsm_shares": 1775484,
-      "per_share_shares": 604457811,
+      "per_share_shares": 604391676,
       "nav": {
         "full": 11140335316,
-        "net": 10761988741,
+        "net": 10761157491,
         "crypto": 10876125316,
         "eth": 10336026600,
-        "ev": 8503014166,
+        "ev": 8502064467,
         "nav_ex_cash": 10613335316
       },
       "nav_per_share": 17.8,
@@ -9837,7 +9847,7 @@
       "nav_per_share_all": {
         "full": 18.43,
         "net": 17.8,
-        "crypto": 17.99,
+        "crypto": 18,
         "eth": 17.1
       },
       "mnav": 0.807,
@@ -9849,32 +9859,32 @@
         "eth": 0.84,
         "ev_to_nav_ex_cash": 0.801
       },
-      "eth_per_share": 0.0095278,
+      "eth_per_share": 0.0095288,
       "sec_8k": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226032090/ex99-1.htm",
       "x_post": "https://x.com/BitMNR/status/2074117201385111723",
       "notes": "The release text says 'As of June 28, 2026' but its figures are the week ending July 5 (ETH = July 13 holdings − 27,801; weekly-buys list '7/6/26: 42,197'); treated as July 5. +2,504 net shares from Tsang RSUs vested Jun 30 (3,776 − 1,272 withheld; Form 4 filed Oct 26, 2026).",
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 16.7919,
-        "atm_shares": 2931015,
+        "nav_per_share_before": 16.7938,
+        "atm_shares": 2944311,
         "mnav_at_issue": 0.828,
         "usd_per_share": {
           "issuance": -0.0141,
           "buybacks": 0,
           "staking": 0.0072,
-          "other": -0.0037,
-          "total": -0.0106,
+          "other": -0.0027,
+          "total": -0.0096,
           "actual_change": 2.17,
-          "market": 2.1806
+          "market": 2.1796
         },
         "eth_per_share": {
-          "capital": 0.000019386,
-          "staking": 0.000004019,
+          "capital": 0.000019172,
+          "staking": 0.00000402,
           "premium": 3.5e-7,
           "reanchor": 0,
-          "total": 0.000023755,
-          "actual_change": 0.000023755
+          "total": 0.000023542,
+          "actual_change": 0.000023542
         }
       }
     },
@@ -9928,20 +9938,20 @@
       "cash_prev": 527000000,
       "cash": 482000000,
       "cash_change": -45000000,
-      "est_cash_opex": 2615501,
+      "est_cash_opex": 3262301,
       "investments": 0,
       "disclosed_proceeds": null,
-      "est_spending": 48881101,
-      "cash_shortfall": 3881101,
+      "est_spending": 49527901,
+      "cash_shortfall": 4527901,
       "cash_shortfall_range": [
         1265600,
-        6496602
+        7790202
       ],
       "surplus_from_prior": 0,
-      "funded_by_shares": 776220,
+      "funded_by_shares": 905580,
       "funded_by_shares_range": [
         253120,
-        1299320
+        1558040
       ],
       "surplus_carried_out": 0,
       "assumed_issue_price": 14.976,
@@ -9952,10 +9962,10 @@
       "est_shares_issued": null,
       "est_shares_issued_range": null,
       "other_shares_issued": 0,
-      "shares_outstanding": 603278225,
+      "shares_outstanding": 603286863,
       "shares_outstanding_range": [
         603242672,
-        603314843
+        603332455
       ],
       "shares_basis": "estimate",
       "shares_anchor": {
@@ -9984,7 +9994,8 @@
       },
       "preferred_usd": 350000000,
       "debt_usd": 0,
-      "liabilities_usd": 28376383,
+      "liabilities_usd": 28561105.22,
+      "bmnp_dividends_accrued_usd": 184722.22,
       "liabilities_ex_cvi_usd": 28041000,
       "liabilities_filed_usd": 30128000,
       "cvi_warrant": {
@@ -10019,13 +10030,13 @@
         }
       ],
       "tsm_shares": 1820853,
-      "per_share_shares": 605099078,
+      "per_share_shares": 605107716,
       "nav": {
         "full": 11258811042,
-        "net": 10880434659,
+        "net": 10880249937,
         "crypto": 10996601042,
         "eth": 10501469160,
-        "ev": 8932384183,
+        "ev": 8932513580,
         "nav_ex_cash": 10776811042
       },
       "nav_per_share": 17.98,
@@ -10045,32 +10056,32 @@
         "eth": 0.863,
         "ev_to_nav_ex_cash": 0.829
       },
-      "eth_per_share": 0.0095645,
+      "eth_per_share": 0.0095643,
       "sec_8k": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226032951/ex99-1.htm",
       "x_post": null,
       "notes": "No @BitMNR 'holdings update' X post found for this week. Same 8-K announced the fiscal year-end change (Aug 31 → Dec 31).",
       "accretion": {
         "basis": "estimate (week re-anchored to an official filed count; ATM issuance from the model)",
         "reanchor": true,
-        "nav_per_share_before": 17.6463,
-        "atm_shares": 259155,
+        "nav_per_share_before": 17.6469,
+        "atm_shares": 302344,
         "mnav_at_issue": 0.849,
         "usd_per_share": {
-          "issuance": -0.0011,
+          "issuance": -0.0013,
           "buybacks": 0,
           "staking": 0.0074,
-          "other": -0.0039,
-          "total": 0.0023,
+          "other": -0.005,
+          "total": 0.001,
           "actual_change": 0.18,
-          "market": 0.1777
+          "market": 0.179
         },
         "eth_per_share": {
-          "capital": 0.000037717,
+          "capital": 0.000037034,
           "staking": 0.00000405,
           "premium": 2.23e-7,
-          "reanchor": -0.000005318,
-          "total": 0.000036672,
-          "actual_change": 0.000036672
+          "reanchor": -0.000005818,
+          "total": 0.000035489,
+          "actual_change": 0.000035489
         }
       }
     },
@@ -10150,10 +10161,10 @@
         259332
       ],
       "other_shares_issued": 0,
-      "shares_outstanding": 597853613,
+      "shares_outstanding": 597862251,
       "shares_outstanding_range": [
         597742672,
-        598074176
+        598091788
       ],
       "shares_basis": "estimate",
       "shares_anchor": {
@@ -10173,7 +10184,8 @@
       },
       "preferred_usd": 350000000,
       "debt_usd": 0,
-      "liabilities_usd": 28245239,
+      "liabilities_usd": 28429961.22,
+      "bmnp_dividends_accrued_usd": 184722.22,
       "liabilities_ex_cvi_usd": 28041000,
       "liabilities_filed_usd": 30128000,
       "cvi_warrant": {
@@ -10208,13 +10220,13 @@
         }
       ],
       "tsm_shares": 1868403,
-      "per_share_shares": 599722016,
+      "per_share_shares": 599730654,
       "nav": {
         "full": 11505459062,
-        "net": 11127213823,
+        "net": 11127029101,
         "crypto": 11254249062,
         "eth": 10855862372,
-        "ev": 9374638431,
+        "ev": 9374773961,
         "nav_ex_cash": 11120459062
       },
       "nav_per_share": 18.55,
@@ -10234,14 +10246,14 @@
         "eth": 0.867,
         "ev_to_nav_ex_cash": 0.843
       },
-      "eth_per_share": 0.0096637,
+      "eth_per_share": 0.0096635,
       "sec_8k": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226033855/ex99-1.htm",
       "x_post": "https://x.com/BitMNR/status/2079184628414382391",
       "notes": "Buyback 'approximately 5.5 million shares … at an average price of $15.6156' (disclosed).",
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 18.4154,
+        "nav_per_share_before": 18.4148,
         "atm_shares": 75388,
         "mnav_at_issue": 0.845,
         "usd_per_share": {
@@ -10254,12 +10266,12 @@
           "market": 0.5413
         },
         "eth_per_share": {
-          "capital": 0.000095125,
+          "capital": 0.000095122,
           "staking": 0.000004041,
           "premium": 4.4e-8,
           "reanchor": 0,
-          "total": 0.000099211,
-          "actual_change": 0.000099211
+          "total": 0.000099208,
+          "actual_change": 0.000099208
         }
       }
     },
@@ -10331,10 +10343,10 @@
         381898
       ],
       "other_shares_issued": 22762,
-      "shares_outstanding": 591979678,
+      "shares_outstanding": 591988316,
       "shares_outstanding_range": [
         591665434,
-        592378836
+        592396448
       ],
       "shares_basis": "estimate",
       "shares_anchor": {
@@ -10354,7 +10366,8 @@
       },
       "preferred_usd": 350000000,
       "debt_usd": 0,
-      "liabilities_usd": 28223597,
+      "liabilities_usd": 28408319.22,
+      "bmnp_dividends_accrued_usd": 184722.22,
       "liabilities_ex_cvi_usd": 28041000,
       "liabilities_filed_usd": 30128000,
       "cvi_warrant": {
@@ -10389,13 +10402,13 @@
         }
       ],
       "tsm_shares": 1874757,
-      "per_share_shares": 593854435,
+      "per_share_shares": 593863073,
       "nav": {
         "full": 11809684024,
-        "net": 11431460427,
+        "net": 11431275705,
         "crypto": 11555474024,
         "eth": 11273882472,
-        "ev": 9458961524,
+        "ev": 9459097918,
         "nav_ex_cash": 11541684024
       },
       "nav_per_share": 19.25,
@@ -10415,14 +10428,14 @@
         "eth": 0.832,
         "ev_to_nav_ex_cash": 0.82
       },
-      "eth_per_share": 0.0097764,
+      "eth_per_share": 0.0097762,
       "sec_8k": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226034720/ex99-1.htm",
       "x_post": "https://x.com/BitMNR/status/2081719755296133365",
       "notes": "Buyback 6.1M shares (price not disclosed). +22,620 shares from director RSU vesting on Jul 23 (Form 4s). +142 Tsang RSU vest Jul 23 (Form 4 filed Oct 26, 2026).",
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 18.8551,
+        "nav_per_share_before": 18.8545,
         "atm_shares": 203303,
         "mnav_at_issue": 0.891,
         "usd_per_share": {
@@ -10435,12 +10448,12 @@
           "market": 0.6768
         },
         "eth_per_share": {
-          "capital": 0.000108571,
+          "capital": 0.000108568,
           "staking": 0.000004051,
           "premium": 6.8e-8,
           "reanchor": 0,
-          "total": 0.000112689,
-          "actual_change": 0.000112689
+          "total": 0.000112686,
+          "actual_change": 0.000112686
         }
       }
     },
@@ -10521,10 +10534,10 @@
         294091
       ],
       "other_shares_issued": 0,
-      "shares_outstanding": 587609108,
+      "shares_outstanding": 587617746,
       "shares_outstanding_range": [
         587165434,
-        588172927
+        588190539
       ],
       "shares_basis": "estimate",
       "shares_anchor": {
@@ -10544,7 +10557,8 @@
       },
       "preferred_usd": 350000000,
       "debt_usd": 0,
-      "liabilities_usd": 28310013,
+      "liabilities_usd": 28494735.22,
+      "bmnp_dividends_accrued_usd": 184722.22,
       "liabilities_ex_cvi_usd": 28041000,
       "liabilities_filed_usd": 30128000,
       "cvi_warrant": {
@@ -10579,13 +10593,13 @@
         }
       ],
       "tsm_shares": 1960716,
-      "per_share_shares": 589569824,
+      "per_share_shares": 589578462,
       "nav": {
         "full": 11340370776,
-        "net": 10962060763,
+        "net": 10961876041,
         "crypto": 11086160776,
         "eth": 10899888440,
-        "ev": 10364766551,
+        "ev": 10364915816,
         "nav_ex_cash": 11167370776
       },
       "nav_per_share": 18.59,
@@ -10605,14 +10619,14 @@
         "eth": 0.935,
         "ev_to_nav_ex_cash": 0.928
       },
-      "eth_per_share": 0.0098668,
+      "eth_per_share": 0.0098666,
       "sec_8k": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226035752/ex99-1.htm",
       "x_post": "https://x.com/BitMNR/status/2084257549889524151",
       "notes": "Buyback 4.5M shares (price not disclosed); 16.1M repurchased since July 1. (X post typo: '55,797,813 ETH'.)",
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 18.7354,
+        "nav_per_share_before": 18.7348,
         "atm_shares": 129430,
         "mnav_at_issue": 0.933,
         "usd_per_share": {
@@ -10625,12 +10639,12 @@
           "market": -0.672
         },
         "eth_per_share": {
-          "capital": 0.000086229,
+          "capital": 0.000086226,
           "staking": 0.000004112,
           "premium": 7.2e-8,
           "reanchor": 0,
-          "total": 0.000090413,
-          "actual_change": 0.000090413
+          "total": 0.00009041,
+          "actual_change": 0.00009041
         }
       }
     },
@@ -10702,10 +10716,10 @@
         52205
       ],
       "other_shares_issued": 0,
-      "shares_outstanding": 584609108,
+      "shares_outstanding": 584617746,
       "shares_outstanding_range": [
         584165434,
-        585225132
+        585242744
       ],
       "shares_basis": "estimate",
       "shares_anchor": {
@@ -10725,7 +10739,8 @@
       },
       "preferred_usd": 350000000,
       "debt_usd": 0,
-      "liabilities_usd": 28425537,
+      "liabilities_usd": 28610259.22,
+      "bmnp_dividends_accrued_usd": 184722.22,
       "liabilities_ex_cvi_usd": 28041000,
       "liabilities_filed_usd": 30128000,
       "cvi_warrant": {
@@ -10760,13 +10775,13 @@
         }
       ],
       "tsm_shares": 2035255,
-      "per_share_shares": 586644363,
+      "per_share_shares": 586653001,
       "nav": {
         "full": 11572263768,
-        "net": 11193838231,
+        "net": 11193653509,
         "crypto": 11310053768,
         "eth": 11192498864,
-        "ev": 11286646917,
+        "ev": 11286809484,
         "nav_ex_cash": 11468263768
       },
       "nav_per_share": 19.08,
@@ -10786,14 +10801,14 @@
         "eth": 0.986,
         "ev_to_nav_ex_cash": 0.984
       },
-      "eth_per_share": 0.0099301,
+      "eth_per_share": 0.00993,
       "sec_8k": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226036757/ex99-1.htm",
       "x_post": "https://x.com/BitMNR/status/2086800660868042869",
       "notes": "Buyback 3.0M shares (price not disclosed); 19.1M since July 1. Note: reported 'acquired 7,391 ETH' but holdings rose 7,425 ETH (34 ETH gap in the release).",
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 18.8162,
+        "nav_per_share_before": 18.8156,
         "atm_shares": 0,
         "mnav_at_issue": 0.968,
         "usd_per_share": {
@@ -10806,12 +10821,12 @@
           "market": 0.4836
         },
         "eth_per_share": {
-          "capital": 0.000059079,
+          "capital": 0.000059077,
           "staking": 0.00000421,
           "premium": 4.5e-8,
           "reanchor": 0,
-          "total": 0.000063334,
-          "actual_change": 0.000063334
+          "total": 0.000063332,
+          "actual_change": 0.000063332
         }
       }
     },
@@ -10891,10 +10906,10 @@
         1378141
       ],
       "other_shares_issued": 0,
-      "shares_outstanding": 584033118,
+      "shares_outstanding": 584041756,
       "shares_outstanding_range": [
         583271902,
-        584903273
+        584920885
       ],
       "shares_basis": "estimate",
       "shares_anchor": {
@@ -10914,7 +10929,8 @@
       },
       "preferred_usd": 350000000,
       "debt_usd": 0,
-      "liabilities_usd": 28300883,
+      "liabilities_usd": 28485605.22,
+      "bmnp_dividends_accrued_usd": 184722.22,
       "liabilities_ex_cvi_usd": 28041000,
       "liabilities_filed_usd": 30128000,
       "cvi_warrant": {
@@ -10949,13 +10965,13 @@
         }
       ],
       "tsm_shares": 2001022,
-      "per_share_shares": 586034140,
+      "per_share_shares": 586042778,
       "nav": {
         "full": 11365512692,
-        "net": 10987211809,
+        "net": 10987027087,
         "crypto": 11099302692,
         "eth": 11008105452,
-        "ev": 10867497258,
+        "ev": 10867653433,
         "nav_ex_cash": 11287512692
       },
       "nav_per_share": 18.75,
@@ -10975,14 +10991,14 @@
         "eth": 0.963,
         "ev_to_nav_ex_cash": 0.963
       },
-      "eth_per_share": 0.0099569,
+      "eth_per_share": 0.0099568,
       "sec_8k": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226038652/ex99-1.htm",
       "x_post": "https://x.com/BitMNR/status/2089359803722219771",
       "notes": "Buyback 1.7M shares (price not disclosed); 20.8M since July 1 — last buyback until Oct. BTC 210 per 8-K (the X post says 209).",
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 18.6563,
+        "nav_per_share_before": 18.6557,
         "atm_shares": 1124010,
         "mnav_at_issue": 0.97,
         "usd_per_share": {
@@ -10999,8 +11015,8 @@
           "staking": 0.000004182,
           "premium": 6.8e-8,
           "reanchor": 0,
-          "total": 0.000026789,
-          "actual_change": 0.000026789
+          "total": 0.000026788,
+          "actual_change": 0.000026788
         }
       }
     },
@@ -11072,10 +11088,10 @@
         16661200
       ],
       "other_shares_issued": 0,
-      "shares_outstanding": 598885613,
+      "shares_outstanding": 598894251,
       "shares_outstanding_range": [
         596383410,
-        601564472
+        601582084
       ],
       "shares_basis": "estimate",
       "shares_anchor": {
@@ -11095,7 +11111,8 @@
       },
       "preferred_usd": 350000000,
       "debt_usd": 0,
-      "liabilities_usd": 28929585,
+      "liabilities_usd": 29114307.22,
+      "bmnp_dividends_accrued_usd": 184722.22,
       "liabilities_ex_cvi_usd": 28041000,
       "liabilities_filed_usd": 30128000,
       "cvi_warrant": {
@@ -11130,13 +11147,13 @@
         }
       ],
       "tsm_shares": 2182165,
-      "per_share_shares": 601067778,
+      "per_share_shares": 601076416,
       "nav": {
         "full": 14874700360,
-        "net": 14495770775,
+        "net": 14495586053,
         "crypto": 14592490360,
         "eth": 14268170840,
-        "ev": 13764377362,
+        "ev": 13764574567,
         "nav_ex_cash": 14566700360
       },
       "nav_per_share": 24.12,
@@ -11156,7 +11173,7 @@
         "eth": 0.962,
         "ev_to_nav_ex_cash": 0.945
       },
-      "eth_per_share": 0.0097642,
+      "eth_per_share": 0.009764,
       "funding_flag": "funding source undisclosed; modeled as ATM equity",
       "sec_8k": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226039789/ex99-1.htm",
       "x_post": "https://x.com/BitMNR/status/2091866729651552553",
@@ -11164,11 +11181,11 @@
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 22.4494,
+        "nav_per_share_before": 22.4488,
         "atm_shares": 14852495,
         "mnav_at_issue": 0.906,
         "usd_per_share": {
-          "issuance": -0.0526,
+          "issuance": -0.0525,
           "buybacks": 0,
           "staking": 0.0103,
           "other": -0.0038,
@@ -11177,12 +11194,12 @@
           "market": 5.4161
         },
         "eth_per_share": {
-          "capital": -0.000197224,
+          "capital": -0.000197217,
           "staking": 0.000004204,
           "premium": 2.65e-7,
           "reanchor": 0,
-          "total": -0.000192755,
-          "actual_change": -0.000192755
+          "total": -0.000192748,
+          "actual_change": -0.000192748
         }
       }
     },
@@ -11263,10 +11280,10 @@
         15422183
       ],
       "other_shares_issued": 0,
-      "shares_outstanding": 613663896,
+      "shares_outstanding": 613672534,
       "shares_outstanding_range": [
         610500342,
-        616986655
+        617004267
       ],
       "shares_basis": "estimate",
       "shares_anchor": {
@@ -11286,7 +11303,8 @@
       },
       "preferred_usd": 350000000,
       "debt_usd": 0,
-      "liabilities_usd": 33365528,
+      "liabilities_usd": 33550250.22,
+      "bmnp_dividends_accrued_usd": 184722.22,
       "liabilities_ex_cvi_usd": 32380000,
       "liabilities_filed_usd": 33737000,
       "cvi_warrant": {
@@ -11321,13 +11339,13 @@
         }
       ],
       "tsm_shares": 2210265,
-      "per_share_shares": 615874161,
+      "per_share_shares": 615882799,
       "nav": {
         "full": 15652064070,
-        "net": 15268698542,
+        "net": 15268513820,
         "crypto": 15375078070,
         "eth": 14817692232,
-        "ev": 14466805041,
+        "ev": 14467010626,
         "nav_ex_cash": 15111064070
       },
       "nav_per_share": 24.79,
@@ -11347,7 +11365,7 @@
         "eth": 0.989,
         "ev_to_nav_ex_cash": 0.957
       },
-      "eth_per_share": 0.0096162,
+      "eth_per_share": 0.0096161,
       "funding_flag": "funding source undisclosed; modeled as ATM equity",
       "sec_8k": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226040741/ex99-1.htm",
       "x_post": "https://x.com/BitMNR/status/2094412891323593143",
@@ -11355,7 +11373,7 @@
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 24.4521,
+        "nav_per_share_before": 24.4514,
         "atm_shares": 14778283,
         "mnav_at_issue": 1.009,
         "usd_per_share": {
@@ -11368,12 +11386,12 @@
           "market": 0.6579
         },
         "eth_per_share": {
-          "capital": -0.000152501,
+          "capital": -0.000152496,
           "staking": 0.000004103,
           "premium": 4.4e-7,
           "reanchor": 0,
-          "total": -0.000147958,
-          "actual_change": -0.000147958
+          "total": -0.000147952,
+          "actual_change": -0.000147952
         }
       }
     },
@@ -11436,20 +11454,20 @@
       "cash_prev": 541000000,
       "cash": 593000000,
       "cash_change": 52000000,
-      "est_cash_opex": 2989144,
+      "est_cash_opex": 2804394,
       "investments": 0,
       "disclosed_proceeds": null,
-      "est_spending": 65150660,
-      "cash_shortfall": 117150660,
+      "est_spending": 64965910,
+      "cash_shortfall": 116965910,
       "cash_shortfall_range": [
         113539900,
-        120761419
+        120391919
       ],
       "surplus_from_prior": 0,
-      "funded_by_shares": 93720528,
+      "funded_by_shares": 93572728,
       "funded_by_shares_range": [
         90831920,
-        96609135
+        96313535
       ],
       "surplus_carried_out": 0,
       "assumed_issue_price": 24.634,
@@ -11460,10 +11478,10 @@
       "est_shares_issued": null,
       "est_shares_issued_range": null,
       "other_shares_issued": 0,
-      "shares_outstanding": 617071541,
+      "shares_outstanding": 617065541,
       "shares_outstanding_range": [
         616701121,
-        617456490
+        617443671
       ],
       "shares_basis": "estimate",
       "shares_anchor": {
@@ -11492,7 +11510,8 @@
       },
       "preferred_usd": 350000000,
       "debt_usd": 0,
-      "liabilities_usd": 33491928,
+      "liabilities_usd": 33769011.33,
+      "bmnp_dividends_accrued_usd": 277083.33,
       "liabilities_ex_cvi_usd": 32380000,
       "liabilities_filed_usd": 33737000,
       "cvi_warrant": {
@@ -11527,13 +11546,13 @@
         }
       ],
       "tsm_shares": 2241255,
-      "per_share_shares": 619312796,
+      "per_share_shares": 619306796,
       "nav": {
         "full": 15690023633,
-        "net": 15306531705,
+        "net": 15306254622,
         "crypto": 15403037633,
         "eth": 14793349010,
-        "ev": 15221240525,
+        "ev": 15221090705,
         "nav_ex_cash": 15097023633
       },
       "nav_per_share": 24.72,
@@ -11553,7 +11572,7 @@
         "eth": 1.045,
         "ev_to_nav_ex_cash": 1.008
       },
-      "eth_per_share": 0.0096086,
+      "eth_per_share": 0.0096087,
       "funding_flag": "funding source undisclosed; modeled as ATM equity",
       "sec_8k": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226041713/ex99-1.htm",
       "x_post": "https://x.com/BitMNR/status/2097322402325663994",
@@ -11561,25 +11580,25 @@
       "accretion": {
         "basis": "estimate (week re-anchored to an official filed count; ATM issuance from the model)",
         "reanchor": true,
-        "nav_per_share_before": 24.4415,
-        "atm_shares": 4755649,
+        "nav_per_share_before": 24.4408,
+        "atm_shares": 4748149,
         "mnav_at_issue": 1.008,
         "usd_per_share": {
           "issuance": 0.0015,
           "buybacks": 0,
           "staking": 0.0114,
-          "other": -0.0046,
-          "total": 0.0082,
+          "other": -0.0043,
+          "total": 0.0085,
           "actual_change": -0.07,
-          "market": -0.0782
+          "market": -0.0785
         },
         "eth_per_share": {
-          "capital": -0.000033248,
-          "staking": 0.000004558,
+          "capital": -0.00003313,
+          "staking": 0.000004559,
           "premium": 9.4e-8,
-          "reanchor": 0.000021007,
-          "total": -0.000007588,
-          "actual_change": -0.000007588
+          "reanchor": 0.000021118,
+          "total": -0.00000736,
+          "actual_change": -0.00000736
         }
       }
     },
@@ -11634,20 +11653,20 @@
       "cash_prev": 593000000,
       "cash": 549000000,
       "cash_change": -44000000,
-      "est_cash_opex": 2241858,
+      "est_cash_opex": 2334208,
       "investments": 0,
       "disclosed_proceeds": null,
-      "est_spending": 64365337,
-      "cash_shortfall": 20365337,
+      "est_spending": 64457687,
+      "cash_shortfall": 20457687,
       "cash_shortfall_range": [
         17502244,
-        23228429
+        23413129
       ],
       "surplus_from_prior": 0,
-      "funded_by_shares": 20365337,
+      "funded_by_shares": 20457687,
       "funded_by_shares_range": [
         17502244,
-        23228429
+        23413129
       ],
       "surplus_carried_out": 0,
       "assumed_issue_price": 24.5525,
@@ -11655,16 +11674,16 @@
         24.2,
         25.03
       ],
-      "est_shares_issued": 829461,
+      "est_shares_issued": 833222,
       "est_shares_issued_range": [
         699251,
-        959852
+        967485
       ],
       "other_shares_issued": 0,
-      "shares_outstanding": 617901002,
+      "shares_outstanding": 617898764,
       "shares_outstanding_range": [
         617400372,
-        618416343
+        618411156
       ],
       "shares_basis": "estimate",
       "shares_anchor": {
@@ -11684,7 +11703,8 @@
       },
       "preferred_usd": 350000000,
       "debt_usd": 0,
-      "liabilities_usd": 33380589,
+      "liabilities_usd": 33565311.22,
+      "bmnp_dividends_accrued_usd": 184722.22,
       "liabilities_ex_cvi_usd": 32380000,
       "liabilities_filed_usd": 33737000,
       "cvi_warrant": {
@@ -11719,13 +11739,13 @@
         }
       ],
       "tsm_shares": 2242766,
-      "per_share_shares": 620143768,
+      "per_share_shares": 620141530,
       "nav": {
         "full": 15827649542,
-        "net": 15444268953,
+        "net": 15444084231,
         "crypto": 15533663542,
         "eth": 14968377914,
-        "ev": 15323198525,
+        "ev": 15323142508,
         "nav_ex_cash": 15278649542
       },
       "nav_per_share": 24.9,
@@ -11753,25 +11773,25 @@
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 24.7041,
-        "atm_shares": 829461,
+        "nav_per_share_before": 24.7039,
+        "atm_shares": 833222,
         "mnav_at_issue": 0.994,
         "usd_per_share": {
           "issuance": -0.0002,
           "buybacks": 0,
           "staking": 0.0086,
-          "other": -0.0034,
-          "total": 0.005,
+          "other": -0.0035,
+          "total": 0.0049,
           "actual_change": 0.18,
-          "market": 0.175
+          "market": 0.1751
         },
         "eth_per_share": {
-          "capital": 0.000027568,
+          "capital": 0.00002751,
           "staking": 0.000003427,
           "premium": 9.3e-8,
           "reanchor": 0,
-          "total": 0.000031089,
-          "actual_change": 0.000031089
+          "total": 0.000031031,
+          "actual_change": 0.000031031
         }
       }
     },
@@ -11853,10 +11873,10 @@
         10251485
       ],
       "other_shares_issued": 0,
-      "shares_outstanding": 627347586,
+      "shares_outstanding": 627345348,
       "shares_outstanding_range": [
         626147808,
-        628667828
+        628662641
       ],
       "shares_basis": "estimate",
       "shares_anchor": {
@@ -11876,7 +11896,8 @@
       },
       "preferred_usd": 350000000,
       "debt_usd": 0,
-      "liabilities_usd": 33461715,
+      "liabilities_usd": 33646437.22,
+      "bmnp_dividends_accrued_usd": 184722.22,
       "liabilities_ex_cvi_usd": 32380000,
       "liabilities_filed_usd": 33737000,
       "cvi_warrant": {
@@ -11911,13 +11932,13 @@
         }
       ],
       "tsm_shares": 2265996,
-      "per_share_shares": 629613582,
+      "per_share_shares": 629611344,
       "nav": {
         "full": 17117024548,
-        "net": 16733562833,
+        "net": 16733378111,
         "crypto": 16816038548,
         "eth": 16084830720,
-        "ev": 15999656988,
+        "ev": 15999598822,
         "nav_ex_cash": 16403024548
       },
       "nav_per_share": 26.58,
@@ -11945,7 +11966,7 @@
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 25.0934,
+        "nav_per_share_before": 25.0932,
         "atm_shares": 9446584,
         "mnav_at_issue": 0.973,
         "usd_per_share": {
@@ -11962,8 +11983,8 @@
           "staking": 0.000004059,
           "premium": 9.2e-8,
           "reanchor": 0,
-          "total": -0.00010122,
-          "actual_change": -0.00010122
+          "total": -0.000101221,
+          "actual_change": -0.000101221
         }
       }
     },
@@ -12053,10 +12074,10 @@
         134635
       ],
       "other_shares_issued": 0,
-      "shares_outstanding": 627371895,
+      "shares_outstanding": 627369656,
       "shares_outstanding_range": [
         626147808,
-        628802463
+        628797277
       ],
       "shares_basis": "estimate",
       "shares_anchor": {
@@ -12076,7 +12097,8 @@
       },
       "preferred_usd": 350000000,
       "debt_usd": 0,
-      "liabilities_usd": 33704770,
+      "liabilities_usd": 33889492.22,
+      "bmnp_dividends_accrued_usd": 184722.22,
       "liabilities_ex_cvi_usd": 32380000,
       "liabilities_filed_usd": 33737000,
       "cvi_warrant": {
@@ -12111,13 +12133,13 @@
         }
       ],
       "tsm_shares": 2300498,
-      "per_share_shares": 629672393,
+      "per_share_shares": 629670154,
       "nav": {
         "full": 17192486433,
-        "net": 16808781663,
+        "net": 16808596941,
         "crypto": 16881500433,
         "eth": 16191512796,
-        "ev": 17031771143,
+        "ev": 17031709436,
         "nav_ex_cash": 16520486433
       },
       "nav_per_share": 26.69,
@@ -12144,7 +12166,7 @@
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 26.8878,
+        "nav_per_share_before": 26.8876,
         "atm_shares": 24309,
         "mnav_at_issue": 1.042,
         "usd_per_share": {
@@ -12244,10 +12266,10 @@
         391214
       ],
       "other_shares_issued": 2482,
-      "shares_outstanding": 627649738,
+      "shares_outstanding": 627647499,
       "shares_outstanding_range": [
         626226176,
-        629196159
+        629190973
       ],
       "shares_basis": "estimate",
       "shares_anchor": {
@@ -12267,7 +12289,8 @@
       },
       "preferred_usd": 350000000,
       "debt_usd": 0,
-      "liabilities_usd": 33226437,
+      "liabilities_usd": 33411159.22,
+      "bmnp_dividends_accrued_usd": 184722.22,
       "liabilities_ex_cvi_usd": 32380000,
       "liabilities_filed_usd": 33737000,
       "cvi_warrant": {
@@ -12302,13 +12325,13 @@
         }
       ],
       "tsm_shares": 2272451,
-      "per_share_shares": 629922189,
+      "per_share_shares": 629919950,
       "nav": {
         "full": 17375239424,
-        "net": 16992012987,
+        "net": 16991828265,
         "crypto": 17062253424,
         "eth": 16400744564,
-        "ev": 16255055907,
+        "ev": 16254997088,
         "nav_ex_cash": 16732239424
       },
       "nav_per_share": 26.97,
@@ -12328,14 +12351,14 @@
         "eth": 1.009,
         "ev_to_nav_ex_cash": 0.971
       },
-      "eth_per_share": 0.0095856,
+      "eth_per_share": 0.0095857,
       "sec_8k": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226045699/ex99-1.htm",
       "x_post": "https://x.com/BitMNR/status/2107086256010408071",
       "notes": "+2,482 net shares from Tsang RSUs vested Sep 30 (3,776 − 1,294 withheld; Form 4 filed Oct 26, 2026).",
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 26.7242,
+        "nav_per_share_before": 26.724,
         "atm_shares": 275361,
         "mnav_at_issue": 0.995,
         "usd_per_share": {
@@ -12443,10 +12466,10 @@
         4150
       ],
       "other_shares_issued": 0,
-      "shares_outstanding": 627649738,
+      "shares_outstanding": 627647499,
       "shares_outstanding_range": [
         626226176,
-        629200309
+        629195123
       ],
       "shares_basis": "estimate",
       "shares_anchor": {
@@ -12466,7 +12489,8 @@
       },
       "preferred_usd": 350000000,
       "debt_usd": 0,
-      "liabilities_usd": 32774428,
+      "liabilities_usd": 32959150.22,
+      "bmnp_dividends_accrued_usd": 184722.22,
       "liabilities_ex_cvi_usd": 32380000,
       "liabilities_filed_usd": 33737000,
       "cvi_warrant": {
@@ -12501,13 +12525,13 @@
         }
       ],
       "tsm_shares": 2216596,
-      "per_share_shares": 629866334,
+      "per_share_shares": 629864095,
       "nav": {
         "full": 16248534498,
-        "net": 15865760070,
+        "net": 15865575348,
         "crypto": 15967548498,
         "eth": 15337638624,
-        "ev": 14873688000,
+        "ev": 14873634197,
         "nav_ex_cash": 15636534498
       },
       "nav_per_share": 25.19,
@@ -12534,7 +12558,7 @@
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 25.5609,
+        "nav_per_share_before": 25.5607,
         "atm_shares": 0,
         "mnav_at_issue": 0.984,
         "usd_per_share": {
@@ -12635,10 +12659,10 @@
         0
       ],
       "other_shares_issued": 0,
-      "shares_outstanding": 627649738,
+      "shares_outstanding": 627647499,
       "shares_outstanding_range": [
         626226176,
-        629200309
+        629195123
       ],
       "shares_basis": "estimate",
       "shares_anchor": {
@@ -12658,7 +12682,8 @@
       },
       "preferred_usd": 350000000,
       "debt_usd": 0,
-      "liabilities_usd": 32531580,
+      "liabilities_usd": 32716302.22,
+      "bmnp_dividends_accrued_usd": 184722.22,
       "liabilities_ex_cvi_usd": 32380000,
       "liabilities_filed_usd": 33737000,
       "cvi_warrant": {
@@ -12693,13 +12718,13 @@
         }
       ],
       "tsm_shares": 2144921,
-      "per_share_shares": 629794659,
+      "per_share_shares": 629792420,
       "nav": {
         "full": 15157722865,
-        "net": 14775191285,
+        "net": 14775006563,
         "crypto": 14887736865,
         "eth": 14288102565,
-        "ev": 13409352313,
+        "ev": 13409303816,
         "nav_ex_cash": 14575722865
       },
       "nav_per_share": 23.46,
@@ -12726,7 +12751,7 @@
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 24.2116,
+        "nav_per_share_before": 24.2114,
         "atm_shares": 0,
         "mnav_at_issue": 0.947,
         "usd_per_share": {
@@ -12827,10 +12852,10 @@
         97177
       ],
       "other_shares_issued": 22610,
-      "shares_outstanding": 625632348,
+      "shares_outstanding": 625630109,
       "shares_outstanding_range": [
         624208786,
-        627280097
+        627274910
       ],
       "shares_basis": "estimate",
       "shares_anchor": {
@@ -12850,7 +12875,8 @@
       },
       "preferred_usd": 350000000,
       "debt_usd": 0,
-      "liabilities_usd": 32532290,
+      "liabilities_usd": 32717012.22,
+      "bmnp_dividends_accrued_usd": 184722.22,
       "liabilities_ex_cvi_usd": 32380000,
       "liabilities_filed_usd": 33737000,
       "cvi_warrant": {
@@ -12885,13 +12911,13 @@
         }
       ],
       "tsm_shares": 2168929,
-      "per_share_shares": 627801277,
+      "per_share_shares": 627799038,
       "nav": {
         "full": 15061550683,
-        "net": 14679018393,
+        "net": 14678833671,
         "crypto": 14789564683,
         "eth": 14258354148,
-        "ev": 13898748603,
+        "ev": 13898698450,
         "nav_ex_cash": 14547550683
       },
       "nav_per_share": 23.38,
@@ -12918,7 +12944,7 @@
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 23.8495,
+        "nav_per_share_before": 23.8493,
         "atm_shares": 0,
         "mnav_at_issue": 0.95,
         "usd_per_share": {
@@ -13019,10 +13045,10 @@
         110580
       ],
       "other_shares_issued": 0,
-      "shares_outstanding": 625632348,
+      "shares_outstanding": 625630109,
       "shares_outstanding_range": [
         624208786,
-        627390676
+        627385490
       ],
       "shares_basis": "estimate",
       "shares_anchor": {
@@ -13042,7 +13068,8 @@
       },
       "preferred_usd": 350000000,
       "debt_usd": 0,
-      "liabilities_usd": 32430295,
+      "liabilities_usd": 32522656.11,
+      "bmnp_dividends_accrued_usd": 92361.11,
       "liabilities_ex_cvi_usd": 32380000,
       "liabilities_filed_usd": 33737000,
       "cvi_warrant": {
@@ -13077,13 +13104,13 @@
         }
       ],
       "tsm_shares": 2091623,
-      "per_share_shares": 627723971,
+      "per_share_shares": 627721732,
       "nav": {
         "full": 14495701570,
-        "net": 14113271275,
+        "net": 14113178914,
         "crypto": 14217715570,
         "eth": 13702804066,
-        "ev": 12519469730,
+        "ev": 12519424547,
         "nav_ex_cash": 13997701570
       },
       "nav_per_share": 22.48,
@@ -13110,7 +13137,7 @@
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 22.8456,
+        "nav_per_share_before": 22.8454,
         "atm_shares": 0,
         "mnav_at_issue": 0.932,
         "usd_per_share": {
@@ -13183,14 +13210,14 @@
       "cash_prev": 498000000,
       "cash": 475000000,
       "cash_change": -23000000,
-      "est_cash_opex": 2615501,
+      "est_cash_opex": 2523101,
       "investments": 0,
       "disclosed_proceeds": null,
-      "est_spending": 18383665,
-      "cash_shortfall": -4616335,
+      "est_spending": 18291265,
+      "cash_shortfall": -4708735,
       "cash_shortfall_range": [
         -7389518,
-        -1843153
+        -2027953
       ],
       "surplus_from_prior": 0,
       "funded_by_shares": 0,
@@ -13239,7 +13266,8 @@
       },
       "preferred_usd": 350000000,
       "debt_usd": 0,
-      "liabilities_usd": 32399099,
+      "liabilities_usd": 32583821.22,
+      "bmnp_dividends_accrued_usd": 184722.22,
       "liabilities_ex_cvi_usd": 32380000,
       "liabilities_filed_usd": 33737000,
       "cvi_warrant": {
@@ -13277,7 +13305,7 @@
       "per_share_shares": 628483601,
       "nav": {
         "full": 14322715368,
-        "net": 13940316269,
+        "net": 13940131547,
         "crypto": 14051729368,
         "eth": 13560585528,
         "ev": 11665352360,
@@ -13307,25 +13335,25 @@
       "accretion": {
         "basis": "estimate (week re-anchored to an official filed count; ATM issuance from the model)",
         "reanchor": true,
-        "nav_per_share_before": 22.494,
+        "nav_per_share_before": 22.4939,
         "atm_shares": 0,
         "mnav_at_issue": 0.885,
         "usd_per_share": {
           "issuance": 0,
           "buybacks": 0,
           "staking": 0.0092,
-          "other": -0.0041,
-          "total": 0.0051,
+          "other": -0.004,
+          "total": 0.0052,
           "actual_change": -0.3,
-          "market": -0.3051
+          "market": -0.3052
         },
         "eth_per_share": {
           "capital": 0.000011165,
           "staking": 0.000004111,
           "premium": 2.6e-8,
-          "reanchor": -0.000012659,
-          "total": 0.000002643,
-          "actual_change": 0.000002643
+          "reanchor": -0.000012694,
+          "total": 0.000002608,
+          "actual_change": 0.000002608
         }
       }
     },
@@ -13396,7 +13424,7 @@
         0
       ],
       "surplus_carried_out": 5000000,
-      "surplus_dropped": 11097845,
+      "surplus_dropped": 11134805,
       "assumed_issue_price": 18.392,
       "bmnr_week_range": [
         17.58,
@@ -13431,7 +13459,8 @@
       },
       "preferred_usd": 350000000,
       "debt_usd": 0,
-      "liabilities_usd": 32386975,
+      "liabilities_usd": 32571697.22,
+      "bmnp_dividends_accrued_usd": 184722.22,
       "liabilities_ex_cvi_usd": 32380000,
       "liabilities_filed_usd": 33737000,
       "cvi_warrant": {
@@ -13469,7 +13498,7 @@
       "per_share_shares": 628427282,
       "nav": {
         "full": 11804821015,
-        "net": 11422434040,
+        "net": 11422249318,
         "crypto": 11541835015,
         "eth": 11079729135,
         "ev": 10949751609,
@@ -13499,7 +13528,7 @@
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 19.6955,
+        "nav_per_share_before": 19.6952,
         "atm_shares": 0,
         "mnav_at_issue": 0.934,
         "usd_per_share": {
@@ -13623,7 +13652,8 @@
       },
       "preferred_usd": 350000000,
       "debt_usd": 0,
-      "liabilities_usd": 32380160,
+      "liabilities_usd": 32564882.22,
+      "bmnp_dividends_accrued_usd": 184722.22,
       "liabilities_ex_cvi_usd": 32380000,
       "liabilities_filed_usd": 33737000,
       "cvi_warrant": {
@@ -13661,7 +13691,7 @@
       "per_share_shares": 628109964,
       "nav": {
         "full": 11121770284,
-        "net": 10739390124,
+        "net": 10739205402,
         "crypto": 10821784284,
         "eth": 10424571132,
         "ev": 8118867327,
@@ -13691,7 +13721,7 @@
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 17.452,
+        "nav_per_share_before": 17.4517,
         "atm_shares": 0,
         "mnav_at_issue": 0.867,
         "usd_per_share": {
@@ -13814,7 +13844,9 @@
       },
       "preferred_usd": 350000000,
       "debt_usd": 0,
-      "liabilities_usd": 32380181,
+      "liabilities_usd": 38829413.43,
+      "common_dividend_payable_usd": 6264510.21,
+      "bmnp_dividends_accrued_usd": 184722.22,
       "liabilities_ex_cvi_usd": 32380000,
       "liabilities_filed_usd": 33737000,
       "cvi_warrant": {
@@ -13852,17 +13884,17 @@
       "per_share_shares": 628188597,
       "nav": {
         "full": 10814587824,
-        "net": 10432207643,
+        "net": 10425758411,
         "crypto": 10562601824,
         "eth": 10175650680,
         "ev": 8695257730,
         "nav_ex_cash": 10440587824
       },
-      "nav_per_share": 16.61,
+      "nav_per_share": 16.6,
       "nav_per_share_gross": 17.22,
       "nav_per_share_all": {
         "full": 17.22,
-        "net": 16.61,
+        "net": 16.6,
         "crypto": 16.81,
         "eth": 16.2
       },
@@ -13882,7 +13914,7 @@
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 16.7765,
+        "nav_per_share_before": 16.7762,
         "atm_shares": 0,
         "mnav_at_issue": 0.818,
         "usd_per_share": {
@@ -13891,8 +13923,8 @@
           "staking": 0.0067,
           "other": -0.0041,
           "total": 0.0025,
-          "actual_change": -0.49,
-          "market": -0.4925
+          "actual_change": -0.5,
+          "market": -0.5025
         },
         "eth_per_share": {
           "capital": 0.000008174,
@@ -13998,7 +14030,9 @@
       },
       "preferred_usd": 350000000,
       "debt_usd": 0,
-      "liabilities_usd": 32380017,
+      "liabilities_usd": 38829249.43,
+      "common_dividend_payable_usd": 6264510.21,
+      "bmnp_dividends_accrued_usd": 184722.22,
       "liabilities_ex_cvi_usd": 32380000,
       "liabilities_filed_usd": 33737000,
       "cvi_warrant": {
@@ -14036,17 +14070,17 @@
       "per_share_shares": 628039791,
       "nav": {
         "full": 9524761321,
-        "net": 9142381304,
+        "net": 9135932072,
         "crypto": 9222775321,
         "eth": 8853750977,
         "ev": 7697048231,
         "nav_ex_cash": 9165761321
       },
-      "nav_per_share": 14.56,
+      "nav_per_share": 14.55,
       "nav_per_share_gross": 15.17,
       "nav_per_share_all": {
         "full": 15.17,
-        "net": 14.56,
+        "net": 14.55,
         "crypto": 14.69,
         "eth": 14.1
       },
@@ -14066,9 +14100,9 @@
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 15.3498,
+        "nav_per_share_before": 15.3395,
         "atm_shares": 0,
-        "mnav_at_issue": 0.875,
+        "mnav_at_issue": 0.876,
         "usd_per_share": {
           "issuance": 0,
           "buybacks": 0,
@@ -14097,7 +14131,7 @@
       "from": "2026-11-30",
       "to": "2026-12-06",
       "low": 0.785,
-      "high": 0.867,
+      "high": 0.868,
       "low_date": "2026-12-04",
       "high_date": "2026-12-02",
       "low_time_et": "13:20",
@@ -14171,7 +14205,7 @@
       "as_of": "2026-10-11",
       "from": "2026-10-05",
       "to": "2026-10-11",
-      "low": 0.954,
+      "low": 0.955,
       "high": 1.011,
       "low_date": "2026-10-08",
       "high_date": "2026-10-05",
@@ -14292,7 +14326,7 @@
       "from": "2026-11-30",
       "to": "2026-12-06",
       "low": 0.785,
-      "high": 0.867,
+      "high": 0.868,
       "low_date": "2026-12-04",
       "high_date": "2026-12-02",
       "low_time_et": "13:20",

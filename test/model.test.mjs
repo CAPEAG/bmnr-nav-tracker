@@ -82,8 +82,8 @@ process.on('exit', () => rmSync(out, { recursive: true, force: true }));
 // (data/cesr.json) is a check only. (cf594cf briefly used a Lido weekly average as the input; reverted in bff5f5e.)
 test('Oct 25, 2026 week: v3 share count and range', () => {
   const s = H.snapshots.find((x) => x.as_of === '2026-10-25');
-  assert.equal(s.shares_outstanding, 625632348);
-  assert.deepEqual(s.shares_outstanding_range, [624208786, 627280097]);
+  assert.equal(s.shares_outstanding, 625630109);
+  assert.deepEqual(s.shares_outstanding_range, [624208786, 627274910]);
 });
 
 test('backtest: v3 summary (6 clean intervals incl. Jul 9→Aug 31 and Aug 31→Nov 4)', () => {
@@ -93,7 +93,7 @@ test('backtest: v3 summary (6 clean intervals incl. Jul 9→Aug 31 and Aug 31→
   assert.equal(v3.mean_error_pct, 0.07);
   assert.equal(v3.within_range, 6);
   const n4 = B.intervals.find((b) => b.from === '2026-08-31' && b.to === '2026-11-04');
-  assert.equal(n4.models.v3.error_shares, -818673);
+  assert.equal(n4.models.v3.error_shares, -820912);
   assert.equal(n4.models.v3.within_range, true);
 });
 
@@ -201,7 +201,7 @@ test('Nov 4, 2026 10-K cover count anchors the latest week; balance-sheet book v
   assert.equal(s.liabilities_filed_usd, 33737000, '10-K total liabilities (BMNP preferred is mezzanine, not included)');
   assert.equal(s.liabilities_ex_cvi_usd, 33737000 - 1357000, 'CVI warrants revalued weekly instead of the filed $1.357M');
   assert.equal(H.snapshots.find((x) => x.as_of === '2026-08-23').liabilities_filed_usd, 30128000, 'May 31, 2026 10-Q total liabilities');
-  assert.equal(s.nav.net, s.nav.full - s.preferred_usd - (33737000 - 1357000) - s.cvi_warrant_liability.usd);
+  assert.ok(Math.abs(s.nav.net - (s.nav.full - s.preferred_usd - (33737000 - 1357000) - s.cvi_warrant_liability.usd - (s.common_dividend_payable_usd || 0) - (s.bmnp_dividends_accrued_usd || 0))) < 1);
 });
 
 test('Nov 22, 2026: other moonshots at cost ($50M) added to other_assets_value', () => {

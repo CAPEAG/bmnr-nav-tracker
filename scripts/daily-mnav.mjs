@@ -41,7 +41,7 @@ export function snapshotForDay(snapshots, day) {
   return null;
 }
 
-export function holdingsFromSnapshot(s, orbsShares) {
+export function holdingsFromSnapshot(s, orbsShares, dividends = null) {
   return {
     eth: s.eth, btc: s.btc, cash_usd: s.cash,
     orbs: { shares: s.orbs_value > 0 ? orbsShares : 0 },
@@ -50,10 +50,12 @@ export function holdingsFromSnapshot(s, orbsShares) {
     shares_outstanding: s.shares_outstanding,
     preferred: s.preferred_usd ? { liquidation_usd: s.preferred_usd } : null,
     debt_usd: s.debt_usd || 0,
-    // CVI warrants revalued at each price (liabilities_ex_cvi_usd + cvi_warrant); TSM warrant shares at each price
-    liabilities_usd: s.cvi_warrant ? s.liabilities_ex_cvi_usd || 0 : s.liabilities_usd || 0,
+    // filed liabilities excluding CVI (revalued) and excluding dividend accruals (recomputed at this day's date)
+    liabilities_usd: s.cvi_warrant ? s.liabilities_ex_cvi_usd || 0 : (s.liabilities_usd || 0) - (s.common_dividend_payable_usd || 0) - (s.bmnp_dividends_accrued_usd || 0),
     cvi_warrant: s.cvi_warrant || null,
     warrants_tsm: s.warrants_tsm || [],
+    dividends,
+    as_of: s.as_of,
   };
 }
 
@@ -80,10 +82,10 @@ export function isRegularHours(hour, minute) {
 
 const hhmm = (h, m) => `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
 
-function dayPoint(snapshots, orbsShares, date) {
+function dayPoint(snapshots, orbsShares, date, dividends = null) {
   const snap = snapshotForDay(snapshots, date);
   if (!snap) return null;
-  const h = holdingsFromSnapshot(snap, orbsShares);
+  const h = holdingsFromSnapshot(snap, orbsShares, dividends);
   return { snap, h };
 }
 
@@ -93,12 +95,12 @@ function dayPoint(snapshots, orbsShares, date) {
  * BMNR bar high, each ÷ net NAV/share at that bar's ETH/BTC/ORBS. Bars outside 9:30–16:00 ET are ignored.
  * Days without bars fall back to the daily close (dailyPrices[date]), stamped 16:00.
  */
-function pointsInWindow(snapshots, dailyPrices, orbsShares, from, to, intraday = null) {
+function pointsInWindow(snapshots, dailyPrices, orbsShares, from, to, intraday = null, dividends = null) {
   const pts = [];
   const dates = new Set([...Object.keys(dailyPrices || {}), ...Object.keys(intraday?.days || {})]);
   for (const date of [...dates].sort()) {
     if (date < from || (to && date > to)) continue;
-    const ctx = dayPoint(snapshots, orbsShares, date);
+    const ctx = dayPoint(snapshots, orbsShares, date, dividends);
     if (!ctx) continue;
     const { snap, h } = ctx;
     const dpx = dailyPrices?.[date];
@@ -145,12 +147,12 @@ function summarize(from, to, pts) {
   };
 }
 
-export function computeDailyMnavRanges({ snapshots, dailyPrices, orbsShares, weeks = 12, intraday = null }) {
+export function computeDailyMnavRanges({ snapshots, dailyPrices, orbsShares, weeks = 12, intraday = null, dividends = null }) {
   const windows = completedWeekWindows(snapshots, Math.max(weeks, 4));
   if (!windows.length) return null;
   const span = (n) => {
     const ws = windows.slice(-n), from = ws[0].from, to = ws.at(-1).to;
-    return summarize(from, to, pointsInWindow(snapshots, dailyPrices, orbsShares, from, to, intraday));
+    return summarize(from, to, pointsInWindow(snapshots, dailyPrices, orbsShares, from, to, intraday, dividends));
   };
   const out = {
     as_of: snapshots.at(-1).as_of,
@@ -165,14 +167,14 @@ export function computeDailyMnavRanges({ snapshots, dailyPrices, orbsShares, wee
 
 
 /** One low–high entry per completed snapshot week (oldest first): intraday regular-hours where bars are cached, else daily closes. */
-export function weeklyMnavRanges({ snapshots, dailyPrices, orbsShares, weeks = 11, intraday = null }) {
-  return completedWeekWindows(snapshots, weeks).map((w) => ({ as_of: w.as_of, ...summarize(w.from, w.to, pointsInWindow(snapshots, dailyPrices, orbsShares, w.from, w.to, intraday)) }));
+export function weeklyMnavRanges({ snapshots, dailyPrices, orbsShares, weeks = 11, intraday = null, dividends = null }) {
+  return completedWeekWindows(snapshots, weeks).map((w) => ({ as_of: w.as_of, ...summarize(w.from, w.to, pointsInWindow(snapshots, dailyPrices, orbsShares, w.from, w.to, intraday, dividends)) }));
 }
 
 /** Daily mNAV points for days after the latest snapshot's as-of (the week in progress), on the latest holdings. */
-export function currentWeekPoints({ snapshots, dailyPrices, orbsShares }) {
+export function currentWeekPoints({ snapshots, dailyPrices, orbsShares, dividends = null }) {
   const last = snapshots.at(-1), from = iso(Date.parse(last.as_of + 'T00:00:00Z') + DAY);
-  const pts = pointsInWindow(snapshots, dailyPrices, orbsShares, from, '9999-12-31');
+  const pts = pointsInWindow(snapshots, dailyPrices, orbsShares, from, '9999-12-31', null, dividends);
   return { as_of: last.as_of, from, points: pts.map((p) => ({ date: p.date, mnav: r(p.mnav, 4) })), ...(({ low, high, low_date, high_date, days }) => ({ low, high, low_date, high_date, days }))(summarize(from, null, pts)) };
 }
 

@@ -1,4 +1,4 @@
-import { computeNav, computeValuation, valInput, weeklyStakingEth, priceMinusNav, signedUsd, signedPct } from './calc.js?v=202611271430';
+import { computeNav, computeValuation, valInput, weeklyStakingEth, priceMinusNav, signedUsd, signedPct } from './calc.js?v=202612071000';
 
 const REPO_RAW = 'https://raw.githubusercontent.com/CAPEAG/bmnr-nav-tracker/main/data/prices.json';
 const CG = 'https://api.coingecko.com/api/v3/simple/price?ids=ethereum,bitcoin&vs_currencies=usd&include_24hr_change=true&include_last_updated_at=true';

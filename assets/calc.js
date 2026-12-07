@@ -4,6 +4,49 @@
 /** NAV block. h = holdings.json, px = {ETH, BTC, BMNR, ORBS} prices in USD.
  * Claims senior to common: h.preferred.liquidation_usd (BMNP, $100 × shares) and h.debt_usd (none disclosed).
  * h.dilutive = [{ name, count, strike }] for the fully diluted (treasury-stock method) sensitivity row. */
+
+/** US 30/360 day count (NASD): 360-day year of twelve 30-day months, as in the BMNP Certificate of Designations. */
+export function days30360(from, to) {
+  if (!from || !to || to <= from) return 0;
+  const a = from.slice(0, 10).split('-').map(Number), b = to.slice(0, 10).split('-').map(Number);
+  let [y1, m1, d1] = a, [y2, m2, d2] = b;
+  if (d1 === 31) d1 = 30;
+  if (d2 === 31 && d1 >= 30) d2 = 30;
+  return 360 * (y2 - y1) + 30 * (m2 - m1) + (d2 - d1);
+}
+
+/** Unpaid common dividend (declared, not yet paid) and unpaid accumulated BMNP dividends at `asOf`. */
+export function dividendLiabilities(D, asOf, sharesOutstanding = 0) {
+  const out = { common_usd: 0, bmnp_usd: 0, common: null, bmnp: null };
+  if (!D || !asOf) return out;
+  const d = String(asOf).slice(0, 10);
+  for (const c of D.common || []) {
+    if (c.declared && d >= c.declared && d < c.payable) {
+      const n = c.record_shares ?? sharesOutstanding;
+      const usd = c.usd ?? Math.round(n * c.per_share * 100) / 100;
+      out.common_usd += usd;
+      out.common = { ...c, shares_used: n, usd };
+    }
+  }
+  const B = D.bmnp;
+  if (B && d >= B.issued) {
+    const paid = (B.payments || []).filter((p) => p.payable <= d);
+    const lastPaid = paid.at(-1)?.payable || B.issued;
+    const days = days30360(lastPaid, d);
+    const daily = B.shares * B.stated_amount * B.rate / 360;
+    out.bmnp_usd = Math.round(daily * days * 100) / 100;
+    out.bmnp = { from: lastPaid, to: d, days_30_360: days, daily_usd: daily, usd: out.bmnp_usd };
+  }
+  return out;
+}
+
+/** BMNP cash paid in the window (prev, cur] — the share-count cash model charges this in that week. */
+export function bmnpPaidInWindow(D, prevAsOf, curAsOf) {
+  const B = D?.bmnp, lo = prevAsOf || '', hi = curAsOf || '';
+  if (!B) return 0;
+  return (B.payments || []).filter((p) => p.payable > lo && p.payable <= hi).reduce((t, p) => t + p.usd, 0);
+}
+
 export function computeNav(h, px) {
   const shares = h.shares_outstanding;
   // In-the-money equity-classified warrants (Strategic Advisor / Placement Agent / Representative), treasury-stock method
@@ -13,6 +56,8 @@ export function computeNav(h, px) {
   // Liability-classified CVI warrants: Black-Scholes fair value at this BMNR price and date with the closest filing's inputs
   // (h.cvi_warrant); h.liabilities_usd is the other filed liabilities (excl. the CVI warrant liability).
   const cvi = cviWarrantValue(h.cvi_warrant, px.BMNR, px.date);
+  const asOf = px.date || h.as_of;
+  const divs = dividendLiabilities(h.dividends, asOf, shares);
   const ethVal = h.eth * px.ETH;
   const btcVal = h.btc * px.BTC;
   const cash = h.cash_usd;
@@ -21,7 +66,8 @@ export function computeNav(h, px) {
   const other = h.other_assets_usd ?? 0; // balance-sheet assets the weekly releases don't cover (latest 10-K/10-Q carrying value)
   const pref = h.preferred?.liquidation_usd ?? 0;
   const debt = h.debt_usd ?? 0;
-  const liab = (h.liabilities_usd ?? 0) + cvi.usd; // filed balance-sheet liabilities (latest 10-K/10-Q; CVI warrants revalued), excl. the mezzanine BMNP preferred
+  // filed liabilities + CVI (revalued) + declared unpaid common dividends + unpaid accumulated BMNP dividends (not the $350M preference)
+  const liab = (h.liabilities_usd ?? 0) + cvi.usd + divs.common_usd + divs.bmnp_usd;
   const mcap = shares * px.BMNR;
   const mcapDiluted = perShareShares * px.BMNR;
   const full = btcVal + ethVal + cash + orbsVal + beast + other;
@@ -38,14 +84,14 @@ export function computeNav(h, px) {
   };
   const rows = [
     row('Full NAV', 'full', full, `BTC + ETH + cash + ORBS stake + Beast stake${other ? ' + other assets (10-K)' : ''} (gross: before the BMNP preferred)`),
-    row('NAV net of preferred', 'net', net, `Full NAV − $${(pref / 1e6).toFixed(0)}M BMNP liquidation preference${debt ? ` − $${(debt / 1e6).toFixed(0)}M debt` : ''}${liab ? ` − $${(liab / 1e6).toFixed(1)}M liabilities (filed; CVI warrants $${(cvi.usd / 1e6).toFixed(2)}M at this price)` : ''}${tsm.added ? `; per share on ${(perShareShares / 1e6).toFixed(2)}M shares incl. ${(tsm.added / 1e6).toFixed(2)}M in-the-money warrant shares (TSM)` : ''}`),
+    row('NAV net of preferred', 'net', net, `Full NAV − $${(pref / 1e6).toFixed(0)}M BMNP liquidation preference${debt ? ` − $${(debt / 1e6).toFixed(0)}M debt` : ''}${liab ? ` − $${(liab / 1e6).toFixed(1)}M liabilities (filed; CVI warrants $${(cvi.usd / 1e6).toFixed(2)}M at this price${divs.common_usd ? `; common dividend payable $${(divs.common_usd / 1e6).toFixed(2)}M` : ''}${divs.bmnp_usd ? `; accrued BMNP dividends $${(divs.bmnp_usd / 1e6).toFixed(2)}M` : ''})` : ''}${tsm.added ? `; per share on ${(perShareShares / 1e6).toFixed(2)}M shares incl. ${(tsm.added / 1e6).toFixed(2)}M in-the-money warrant shares (TSM)` : ''}`),
     row('Crypto/Cash NAV', 'crypto', cryptoCash, 'BTC + ETH + cash'),
     row('ETHUSD NAV', 'eth', ethOnly, 'ETH only'),
     { label: 'EV ÷ NAV ex cash', key: 'ev', value: ev, perShare: null, mnav: ev / navExCash, navExCash,
       note: 'EV = market cap (shares incl. TSM warrant shares) + preferred + debt − cash; multiple = EV ÷ (Full NAV − cash)' },
   ];
   if (h.dilutive?.length) rows.push({ ...row('Fully diluted (TSM)', 'diluted', net, 'NAV net of preferred ÷ (shares + TSM warrant shares + treasury-stock-method shares from in-the-money options). Strike on 7,553 of the options is implied (about $19.40, from the 10-Q weighted average), not disclosed.', perShareShares + dil.added), sensitivity: true, dilution: dil });
-  return { shares, perShareShares, tsm, tsmAdded: tsm.added, cvi, mcap, mcapDiluted, ethVal, btcVal, cash, orbsVal, beast, other, pref, debt, liab, full, net, ev, navExCash, dilution: dil, ethPerShare: h.eth / shares, rows };
+  return { shares, perShareShares, tsm, tsmAdded: tsm.added, cvi, dividends: divs, mcap, mcapDiluted, ethVal, btcVal, cash, orbsVal, beast, other, pref, debt, liab, full, net, ev, navExCash, dilution: dil, ethPerShare: h.eth / shares, rows };
 }
 
 const normCdf = (x) => { // Abramowitz–Stegun 7.1.26 erf (|error| < 1.5e-7)

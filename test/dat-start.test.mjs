@@ -63,7 +63,7 @@ test('liabilities in the new weeks come from the balance sheet in effect; no BMN
   assert.equal(liab(by['2025-08-27']), 5387860);
   assert.equal(liab(by['2025-08-31']), 102256000);
   assert.equal(liab(by['2025-09-21']), 102256000);
-  assert.equal(liab(by['2025-11-23']), 102256000 + by['2025-11-23'].cvi_warrant_liability.usd); // + CVI warrants (revalued) from their Sep 22, 2025 issuance
+  assert.ok(Math.abs(liab(by['2025-11-23']) - (102256000 + by['2025-11-23'].cvi_warrant_liability.usd + (by['2025-11-23'].common_dividend_payable_usd || 0))) < 1); // + CVI (revalued) + the Nov 21, 2025 common dividend payable
   for (const s of S.filter((x) => x.as_of < '2026-06-10')) assert.ok(!s.preferred_usd, s.as_of);
 });
 
@@ -96,7 +96,7 @@ test('liability schedule: every week deducts the filed balance sheet in effect',
   };
   for (const [d, v] of Object.entries(expect)) {
     assert.equal(by[d].liabilities_filed_usd, v, d);
-    assert.equal(liabOf(d), by[d].liabilities_ex_cvi_usd + (by[d].cvi_warrant_liability?.usd || 0), d);
+    assert.ok(Math.abs(liabOf(d) - (by[d].liabilities_ex_cvi_usd + (by[d].cvi_warrant_liability?.usd || 0) + (by[d].common_dividend_payable_usd || 0) + (by[d].bmnp_dividends_accrued_usd || 0))) < 1, d);
   }
   for (const s of S) assert.ok(s.nav.full - s.nav.net - (s.preferred_usd || 0) > 0, `${s.as_of}: no week without liabilities`);
 });
@@ -191,6 +191,6 @@ test('live NAV: TSM shares and CVI value move with the BMNR price; options stay 
   const a = computeNav(h, { ...px, BMNR: 10 }), b = computeNav(h, { ...px, BMNR: 40 });
   assert.ok(b.tsmAdded > a.tsmAdded && b.cvi.usd > a.cvi.usd);
   assert.equal(a.perShareShares, h.shares_outstanding + a.tsmAdded);
-  assert.ok(Math.abs(a.liab - (h.liabilities_usd + a.cvi.usd)) < 1);
+  assert.ok(Math.abs(a.liab - (h.liabilities_usd + a.cvi.usd + a.dividends.common_usd + a.dividends.bmnp_usd)) < 1);
   assert.equal(computeNav(h, { ...px, BMNR: 40, date: '2027-03-23' }).cvi.usd, 0, 'expired');
 });

@@ -8,7 +8,7 @@
 //
 // Usage: node scripts/build-history.mjs [--refetch] [--dry]
 import { readFile, writeFile } from 'node:fs/promises';
-import { computeNav } from '../assets/calc.js';
+import { computeNav, bmnpPaidInWindow } from '../assets/calc.js';
 import { weekFlows, rollForward, weekIndexOf, fracOnOrBefore, ts, weekAverageRate } from './model.mjs';
 import { weeklyMnavRanges, computeDailyMnavRanges, refreshDailyPrices, refreshIntradayBars, neededTradingDays } from './daily-mnav.mjs';
 
@@ -25,6 +25,7 @@ const r = (x, d = 0) => (x == null || !isFinite(x) ? null : +x.toFixed(d));
 const R = await load('releases.json');
 const C = await load('checkpoints.json');
 const H = await load('holdings.json');
+const DIV = await load('dividends.json');
 const cache = await load('weekly-prices.json', {});
 const A = H.assumptions.share_estimation;
 const rel = R.releases.slice().sort((a, b) => a.as_of.localeCompare(b.as_of));
@@ -187,6 +188,8 @@ const MODELS = {
     ethPrice: ethPriceFn(QS, true), extraCash: extraCashFn(null), eth_price: 'per week: disclosed (10-Q quarter) / assumed (pooled 10-Q factor)',
     stakingYield: modelYield, staking_yield: 'per week: Bitmine-stated 7-day yield (CESR stand-in where recorded); CESR weekly average (data/cesr.json) only for weeks with neither' },
 };
+const bmnpPaid = (lo, hi) => bmnpPaidInWindow(DIV, lo, hi);
+for (const m of Object.values(MODELS)) m.bmnpPaid = bmnpPaid;
 // Walk-forward v3: each interval only knows the 10-Q ETH cost data filed by its start (quarters ended on/before it),
 // and prices every week at that pooled factor ('assumed').
 MODELS.v3_walkforward = { ...MODELS.v3, label: 'v3 walk-forward (ETH factor from earlier 10-Qs only)', walkforward: true, ethPrice: undefined };
@@ -376,7 +379,7 @@ for (let i = 0; i < wk.length; i++) {
   const prefOn = H.preferred && cur.as_of >= H.preferred.issued;
   const bk = bookFor(cur);
   const h = { eth: cur.eth, btc: cur.btc, cash_usd: cur.cash_usd, orbs: { shares: 1 }, beast_usd: bk.beast_usd, other_assets_usd: bk.other_assets_usd, shares_outstanding: Math.round(e.shares[1]),
-    preferred: prefOn ? H.preferred : null, debt_usd: H.debt_usd || 0, liabilities_usd: bk.liabilities_ex_cvi_usd, cvi_warrant: bk.cvi_warrants, warrants_tsm: bk.warrants_tsm };
+    preferred: prefOn ? H.preferred : null, debt_usd: H.debt_usd || 0, liabilities_usd: bk.liabilities_ex_cvi_usd, cvi_warrant: bk.cvi_warrants, warrants_tsm: bk.warrants_tsm, dividends: DIV, as_of: cur.as_of };
   const nav = computeNav(h, { ETH: cur.eth_price_reported, BTC: px.btc_close, BMNR: px.bmnr_close, ORBS: cur.orbs_value_usd, date: cur.as_of });
   const row = Object.fromEntries(nav.rows.map((x) => [x.key, x]));
   const cpIn = [...(interpWeek.has(i) ? ESC.points_in_week(i).map((c) => ({ date: c.date, shares: c.shares, basis: c.basis, url: c.url, used_as_anchor: true, derived: c.derived || undefined })) : []),
@@ -427,6 +430,7 @@ for (let i = 0; i < wk.length; i++) {
     btc: cur.btc, orbs_value: cur.orbs_value_usd, beast_value: bk.beast_usd, other_assets_value: bk.other_assets_usd || undefined,
     snapshot_prices: { ETH: cur.eth_price_reported, BTC: px.btc_close, BMNR: px.bmnr_close, BMNR_date: px.bmnr_close_date },
     preferred_usd: nav.pref, debt_usd: nav.debt, liabilities_usd: nav.liab || undefined,
+    common_dividend_payable_usd: nav.dividends?.common_usd || undefined, bmnp_dividends_accrued_usd: nav.dividends?.bmnp_usd || undefined,
     liabilities_ex_cvi_usd: bk.liabilities_ex_cvi_usd || undefined, liabilities_filed_usd: bk.liabilities_filed_usd || undefined,
     cvi_warrant: bk.cvi_warrants || undefined, cvi_warrant_liability: bk.cvi_warrants ? { usd: nav.cvi.usd, per_warrant: r(nav.cvi.per_warrant, 4), bmnr: px.bmnr_close, term_years: r(nav.cvi.term_years, 3), inputs_from: bk.cvi_warrants.inputs_from, filed_value_in_effect_usd: bk.cvi_filed_usd } : undefined,
     warrants_tsm: bk.warrants_tsm.length ? bk.warrants_tsm : undefined, tsm_shares: bk.warrants_tsm.length ? r(nav.tsm.added) : undefined,
@@ -500,6 +504,7 @@ Object.assign(H, {
 const latestCp = cps.filter((c) => c.use_as_anchor !== false).at(-1);
 H.shares_official = { shares: latestCp.shares, date: latestCp.date, source: latestCp.source, url: latestCp.url, next_expected: H.shares_official?.next_expected };
 H.orbs.reported_value_usd = lr.orbs_value_usd;
+H.dividends = DIV;
 // Run rate for the accrual since the last report: 13-week average of Bitmine's stated 7-day yields.
 const ysAll = rel.filter((x) => x.staking_yield_7d).map((x) => x.staking_yield_7d), ys13 = ysAll.slice(-13);
 H.assumptions.weekly_staking_yield = Number((ys13.reduce((t, x) => t + x, 0) / ys13.length).toFixed(5));
@@ -507,6 +512,8 @@ H.assumptions.weekly_staking_yield_source = `13-week average of Bitmine's stated
 delete H.assumptions.stated_staking_yield_7d; delete H.assumptions.stated_staking_yield_source;
 const cesrWeeks = wk.filter((w) => w.cesr).map((w) => w.cesr.value);
 H.assumptions.share_estimation.staking_rewards = `ETH staked ${A.staking_lag_reports} reports earlier (min over the last ${A.staking_lag_reports + 1} reports) × that week's stated 7-day BMNR yield (release-quoted CESR stand-in where no Bitmine yield was stated; CESR weekly average only if neither) × days/365. The CESR weekly average (data/cesr.json) is shown as an independent check.`;
+H.assumptions.share_estimation.bmnp_weekly_dividend_usd ??= 646450; // regular 7-day CoD installment; unused when bmnpPaid is set
+H.assumptions.share_estimation.bmnp_weekly_dividend_source = 'The cash model charges actual BMNP payments in the week they are paid (data/dividends.json), not this flat $646,450/week regular installment.';
 H.share_estimation_meta = { buyback_price_calibration_k: r(kBuyback, 4), built: new Date().toISOString() };
 // Staking accrual since the last report (Holdings card): same lagged basis as model.mjs — the smallest staked balance
 // over the last 1 + staking_lag_reports reports (newly staked ETH waits in the validator entry queue).
@@ -600,11 +607,11 @@ const dailyPx = await refreshDailyPrices(dailyCache, { neededDays: needDays, ref
 const intraCache = await load('intraday-prices.json', { days: {} });
 const intraPx = await refreshIntradayBars(intraCache, { neededDays: needDays, refetch: process.argv.includes('--refetch') })
   .catch((e) => { console.warn('WARNING: intraday 5m fetch failed (' + e.message + '); uncached days fall back to daily closes — re-run the build'); return intraCache; });
-const mnav_daily_ranges = computeDailyMnavRanges({ snapshots: out, dailyPrices: dailyPx.days || {}, orbsShares: H.orbs.shares, weeks: 12, intraday: intraPx });
+const mnav_daily_ranges = computeDailyMnavRanges({ snapshots: out, dailyPrices: dailyPx.days || {}, orbsShares: H.orbs.shares, weeks: 12, intraday: intraPx, dividends: DIV });
 if (mnav_daily_ranges?.past_week?.basis !== 'intraday_5m_regular_hours') console.warn('WARNING: past-week mNAV range is not fully intraday — check data/intraday-prices.json');
 if (!mnav_daily_ranges?.past_week?.days) console.warn('WARNING: daily mNAV past-week range is empty — check data/daily-prices.json');
 console.log('mnav daily ranges', JSON.stringify(mnav_daily_ranges));
-const mnav_weekly_ranges = weeklyMnavRanges({ snapshots: out, dailyPrices: dailyPx.days || {}, orbsShares: H.orbs.shares, weeks: 11, intraday: intraPx });
+const mnav_weekly_ranges = weeklyMnavRanges({ snapshots: out, dailyPrices: dailyPx.days || {}, orbsShares: H.orbs.shares, weeks: 11, intraday: intraPx, dividends: DIV });
 
 const hist = {
   description: 'Weekly reconstruction from every official Bitmine holdings release since the first disclosed ETH holding (Jul 14, 2025; ETH treasury strategy announced Jun 30, 2025). Share counts are official at filed checkpoints (checkpoints.json) and estimated between them: Jul 14 – Aug 24, 2025 interpolated between filed counts (checkpoints.json → early_share_counts), from Aug 31, 2025 by rolling the current model forward from the latest checkpoint. est_* / assumed_* fields are estimates; cash_disclosed / btc_disclosed = false marks values carried from an earlier release. See README "Share-count reconstruction".',
