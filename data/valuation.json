@@ -125,28 +125,28 @@
     }
   },
   "derived": {
-    "as_of": "2026-11-29",
-    "source": "Bitmine weekly releases in data/releases.json (latest: https://www.sec.gov/Archives/edgar/data/1829311/000149315226054588/ex99-1.htm)",
-    "eth_held": 6093204,
+    "as_of": "2026-12-06",
+    "source": "Bitmine weekly releases in data/releases.json (latest: https://www.sec.gov/Archives/edgar/data/1829311/000149315226055522/ex99-1.htm)",
+    "eth_held": 6101827,
     "eth_staked": 5227037,
     "staked_share_current": {
-      "value": 0.8578,
-      "label": "current: 5,227,037 ÷ 6,093,204 ETH (2026-11-29)"
+      "value": 0.8566,
+      "label": "current: 5,227,037 ÷ 6,101,827 ETH (2026-12-06)"
     },
     "yield_latest_7d": {
-      "value": 0.0258,
-      "label": "latest stated 7-day yield (2026-11-29)"
+      "value": 0.0342,
+      "label": "latest stated 7-day yield (2026-12-06)"
     },
     "yield_trailing_4w": {
-      "value": 0.02635,
+      "value": 0.02828,
       "label": "4-week average of stated 7-day yields"
     },
     "yield_trailing_13w": {
-      "value": 0.02649,
+      "value": 0.02712,
       "label": "13-week average of stated 7-day yields"
     },
     "yield_trailing_26w": {
-      "value": 0.02679,
+      "value": 0.02695,
       "label": "26-week average of stated 7-day yields"
     },
     "staked_trajectory": [
@@ -214,12 +214,17 @@
         "as_of": "2026-11-29",
         "staked": 5227037,
         "pct": 0.8578
+      },
+      {
+        "as_of": "2026-12-06",
+        "staked": 5227037,
+        "pct": 0.8566
       }
     ],
     "cesr_yield_trailing": {
-      "4w": 0.02543,
-      "13w": 0.02599,
-      "26w": 0.02639
+      "4w": 0.02554,
+      "13w": 0.02597,
+      "26w": 0.02629
     },
     "cesr_yield_source": "CESR (Quatrefoil / CoinDesk Indices) daily values averaged over each release window (data/cesr.json)"
   },

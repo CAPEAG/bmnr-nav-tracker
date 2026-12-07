@@ -13903,29 +13903,213 @@
           "actual_change": 0.000012196
         }
       }
+    },
+    {
+      "date": "2026-12-07",
+      "as_of": "2026-12-06",
+      "days": 7,
+      "eth": 6101827,
+      "eth_change": 8623,
+      "eth_acquired_reported": 8623,
+      "eth_staked": 5227037,
+      "staking_yield_7d": 0.0342,
+      "staking_yield_used": 0.0342,
+      "staking_yield_basis": "Bitmine stated",
+      "staking_yield_check": {
+        "cesr": 0.02583,
+        "window": [
+          "2026-11-30",
+          "2026-12-06"
+        ],
+        "days": 7,
+        "min_daily": 0.02521,
+        "max_daily": 0.02783,
+        "diff_vs_stated_pt": -0.84,
+        "flagged": true,
+        "note": "CESR's weekly average differs from Bitmine's stated yield by -0.84 pt. Bitmine's stated 3.42% used."
+      },
+      "est_staking_eth": 3428,
+      "est_purchased_eth": 5195,
+      "eth_week_avg": 1536.03,
+      "eth_price_used": 1532.49,
+      "eth_price_basis": "assumed",
+      "eth_price_source": "weekly avg × 0.9977 (pooled 10-Q factor, 4 quarters)",
+      "eth_price_factor": 0.9977,
+      "eth_price_range": [
+        1517.17,
+        1547.82
+      ],
+      "est_purchase_cost": 7960741,
+      "buyback_shares": 0,
+      "buyback_price": null,
+      "buyback_price_basis": null,
+      "buyback_cost": 0,
+      "cash_prev": 374000000,
+      "cash": 359000000,
+      "cash_change": -15000000,
+      "est_cash_opex": 2615501,
+      "investments": 1000000,
+      "disclosed_proceeds": null,
+      "est_spending": 11576242,
+      "cash_shortfall": -3423758,
+      "cash_shortfall_range": [
+        -6118867,
+        -728650
+      ],
+      "surplus_from_prior": 0,
+      "funded_by_shares": 0,
+      "funded_by_shares_range": [
+        0,
+        0
+      ],
+      "surplus_carried_out": 5000000,
+      "surplus_dropped": 2229466,
+      "assumed_issue_price": 13.43,
+      "bmnr_week_range": [
+        12.27,
+        14.21
+      ],
+      "est_shares_issued": 0,
+      "est_shares_issued_range": [
+        0,
+        0
+      ],
+      "other_shares_issued": 0,
+      "shares_outstanding": 626451021,
+      "shares_outstanding_range": [
+        626451021,
+        626451021
+      ],
+      "shares_basis": "estimate",
+      "shares_anchor": {
+        "date": "2026-11-04",
+        "shares": 626451021,
+        "weeks_since": 4
+      },
+      "btc": 216,
+      "orbs_value": 55000000,
+      "beast_value": 186024000,
+      "other_assets_value": 60962000,
+      "snapshot_prices": {
+        "ETH": 1451,
+        "BTC": 46409,
+        "BMNR": 12.27,
+        "BMNR_date": "2026-12-04"
+      },
+      "preferred_usd": 350000000,
+      "debt_usd": 0,
+      "liabilities_usd": 32380017,
+      "liabilities_ex_cvi_usd": 32380000,
+      "liabilities_filed_usd": 33737000,
+      "cvi_warrant": {
+        "count": 10435430,
+        "issued": "2025-09-22",
+        "expiry": "2027-03-22",
+        "strike": 87.48,
+        "rate": 0.0397,
+        "vol": 0.75,
+        "div": 0.0004,
+        "inputs_from": "2026-08-31",
+        "as_of": "2026-12-06"
+      },
+      "cvi_warrant_liability": {
+        "usd": 17,
+        "per_warrant": 0,
+        "bmnr": 12.27,
+        "term_years": 0.29,
+        "inputs_from": "2026-08-31",
+        "filed_value_in_effect_usd": 1357000
+      },
+      "warrants_tsm": [
+        {
+          "name": "Strategic Advisor + Placement Agent warrants ($5.40)",
+          "count": 2820774,
+          "strike": 5.4
+        },
+        {
+          "name": "Representative warrants ($10.00)",
+          "count": 50875,
+          "strike": 10
+        }
+      ],
+      "tsm_shares": 1588770,
+      "per_share_shares": 628039791,
+      "nav": {
+        "full": 9524761321,
+        "net": 9142381304,
+        "crypto": 9222775321,
+        "eth": 8853750977,
+        "ev": 7697048231,
+        "nav_ex_cash": 9165761321
+      },
+      "nav_per_share": 14.56,
+      "nav_per_share_gross": 15.17,
+      "nav_per_share_all": {
+        "full": 15.17,
+        "net": 14.56,
+        "crypto": 14.69,
+        "eth": 14.1
+      },
+      "mnav": 0.843,
+      "mnav_gross": 0.809,
+      "mnav_all": {
+        "full": 0.809,
+        "net": 0.843,
+        "crypto": 0.836,
+        "eth": 0.87,
+        "ev_to_nav_ex_cash": 0.84
+      },
+      "eth_per_share": 0.0097403,
+      "sec_8k": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226055522/ex99-1.htm",
+      "x_post": null,
+      "notes": "No buyback or share issuance disclosed. Stated 7-day BMNR yield 3.42% per 8-K Ex.99.1 (source of record). Staked ETH unchanged at 5,227,037. Other moonshots at cost $51M (was $50M): +$1M modeled as new cash investment (inferred from the change in the disclosed figure). Form 4s Dec 1 (Lee) and Dec 2 (Sechan) are open-market purchases (code P), not vests: no new shares. No @BitMNR X thread found via X archive search at run time.",
+      "accretion": {
+        "basis": "estimate (v3 model)",
+        "reanchor": false,
+        "nav_per_share_before": 15.3498,
+        "atm_shares": 0,
+        "mnav_at_issue": 0.875,
+        "usd_per_share": {
+          "issuance": 0,
+          "buybacks": 0,
+          "staking": 0.0079,
+          "other": -0.0041,
+          "total": 0.0038,
+          "actual_change": -2.05,
+          "market": -2.0538
+        },
+        "eth_per_share": {
+          "capital": 0.000008273,
+          "staking": 0.000005473,
+          "premium": 1.9e-8,
+          "reanchor": 0,
+          "total": 0.000013765,
+          "actual_change": 0.000013765
+        }
+      }
     }
   ],
   "mnav_daily_ranges": {
-    "as_of": "2026-11-29",
+    "as_of": "2026-12-06",
     "source": "Intraday regular-hours mNAV: Yahoo Finance 5-minute bars, regular trading hours only (9:30 AM–4:00 PM America/New_York; pre-market and after-hours excluded): BMNR bar low/high; ETH-USD and BTC-USD midpoint (high+low)/2 of the same 5-minute bar; ORBS close of the same bar (else its latest earlier regular-hours bar that day, else its daily close). Fallback for days without cached 5-minute bars: Yahoo Finance: BMNR and ORBS regular-session daily closes; ETH-USD and BTC-USD at 4:00 PM America/New_York (hourly close of the 3:00–4:00 PM ET bar)",
     "share_basis": "point estimate (shares_outstanding) + in-the-money warrant shares (treasury-stock method at each price); the share-count range is not used",
     "past_week": {
-      "from": "2026-11-23",
-      "to": "2026-11-29",
-      "low": 0.73,
-      "high": 0.87,
-      "low_date": "2026-11-25",
-      "high_date": "2026-11-23",
-      "low_time_et": "09:45",
-      "high_time_et": "09:35",
-      "days": 4,
+      "from": "2026-11-30",
+      "to": "2026-12-06",
+      "low": 0.785,
+      "high": 0.867,
+      "low_date": "2026-12-04",
+      "high_date": "2026-12-02",
+      "low_time_et": "13:20",
+      "high_time_et": "09:55",
+      "days": 5,
       "basis": "intraday_5m_regular_hours",
-      "intraday_days": 4,
+      "intraday_days": 5,
       "close_days": 0
     },
     "past_4_weeks": {
-      "from": "2026-11-02",
-      "to": "2026-11-29",
+      "from": "2026-11-09",
+      "to": "2026-12-06",
       "low": 0.73,
       "high": 0.952,
       "low_date": "2026-11-25",
@@ -13938,36 +14122,21 @@
       "close_days": 0
     },
     "past_12_weeks": {
-      "from": "2026-09-08",
-      "to": "2026-11-29",
+      "from": "2026-09-14",
+      "to": "2026-12-06",
       "low": 0.73,
       "high": 1.066,
       "low_date": "2026-11-25",
       "high_date": "2026-09-25",
       "low_time_et": "09:45",
       "high_time_et": "09:30",
-      "days": 58,
+      "days": 59,
       "basis": "mixed",
-      "intraday_days": 49,
-      "close_days": 9
+      "intraday_days": 54,
+      "close_days": 5
     }
   },
   "mnav_weekly_ranges": [
-    {
-      "as_of": "2026-09-20",
-      "from": "2026-09-14",
-      "to": "2026-09-20",
-      "low": 0.955,
-      "high": 1.024,
-      "low_date": "2026-09-16",
-      "high_date": "2026-09-14",
-      "low_time_et": "16:00",
-      "high_time_et": "16:00",
-      "days": 5,
-      "basis": "daily_close",
-      "intraday_days": 0,
-      "close_days": 5
-    },
     {
       "as_of": "2026-09-27",
       "from": "2026-09-21",
@@ -14116,6 +14285,21 @@
       "days": 4,
       "basis": "intraday_5m_regular_hours",
       "intraday_days": 4,
+      "close_days": 0
+    },
+    {
+      "as_of": "2026-12-06",
+      "from": "2026-11-30",
+      "to": "2026-12-06",
+      "low": 0.785,
+      "high": 0.867,
+      "low_date": "2026-12-04",
+      "high_date": "2026-12-02",
+      "low_time_et": "13:20",
+      "high_time_et": "09:55",
+      "days": 5,
+      "basis": "intraday_5m_regular_hours",
+      "intraday_days": 5,
       "close_days": 0
     }
   ]

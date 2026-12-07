@@ -1625,5 +1625,27 @@
     "bmnr_close": 13.88,
     "bmnr_close_date": "2026-11-27",
     "source": "Yahoo Finance ETH-USD / BTC-USD daily (ETH avg, BTC), Yahoo Finance daily closes (BMNR)"
+  },
+  "2026-12-06": {
+    "window": [
+      "2026-11-30",
+      "2026-12-06"
+    ],
+    "eth_avg": 1536.03,
+    "eth_days": 7,
+    "btc_close": 46409,
+    "bmnr_avg": 13.43,
+    "bmnr_min": 12.27,
+    "bmnr_max": 14.21,
+    "bmnr_trading_days": [
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04"
+    ],
+    "bmnr_close": 12.27,
+    "bmnr_close_date": "2026-12-04",
+    "source": "Yahoo Finance ETH-USD / BTC-USD daily (ETH avg, BTC), Yahoo Finance daily closes (BMNR)"
   }
 }
