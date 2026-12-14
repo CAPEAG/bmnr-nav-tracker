@@ -8,8 +8,8 @@
   "index_page": "https://indices.coindesk.com/indices/cesr-composite-ether-staking-rate",
   "script": "node scripts/fetch-cesr.mjs"
  },
- "fetched": "2026-12-07T13:53:26.564Z",
- "source_last_modified": "Sun, 06 Dec 2026 21:00:13 GMT",
+ "fetched": "2026-12-14T13:55:19.625Z",
+ "source_last_modified": "Sun, 13 Dec 2026 21:00:13 GMT",
  "days": [
   {
    "date": "2025-07-01",
@@ -3154,6 +3154,48 @@
    "total_rate": 0.02543926,
    "consensus_rewards_rate": 0.02458152,
    "block_rewards_rate": 0.00085774
+  },
+  {
+   "date": "2026-12-07",
+   "total_rate": 0.02561263,
+   "consensus_rewards_rate": 0.02460188,
+   "block_rewards_rate": 0.00101075
+  },
+  {
+   "date": "2026-12-08",
+   "total_rate": 0.02484509,
+   "consensus_rewards_rate": 0.02403176,
+   "block_rewards_rate": 0.00081333
+  },
+  {
+   "date": "2026-12-09",
+   "total_rate": 0.02549079,
+   "consensus_rewards_rate": 0.02435849,
+   "block_rewards_rate": 0.0011323
+  },
+  {
+   "date": "2026-12-10",
+   "total_rate": 0.02545276,
+   "consensus_rewards_rate": 0.02458318,
+   "block_rewards_rate": 0.00086958
+  },
+  {
+   "date": "2026-12-11",
+   "total_rate": 0.02532261,
+   "consensus_rewards_rate": 0.02462598,
+   "block_rewards_rate": 0.00069662
+  },
+  {
+   "date": "2026-12-12",
+   "total_rate": 0.0253419,
+   "consensus_rewards_rate": 0.0246276,
+   "block_rewards_rate": 0.0007143
+  },
+  {
+   "date": "2026-12-13",
+   "total_rate": 0.02528201,
+   "consensus_rewards_rate": 0.02469428,
+   "block_rewards_rate": 0.00058773
   }
  ]
 }

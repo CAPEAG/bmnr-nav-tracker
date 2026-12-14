@@ -1,6 +1,6 @@
 {
   "description": "Out-of-sample backtest: each interval starts from an official share count and rolls the weekly estimator forward using only the weekly releases, then compares with the next official count / ATM disclosure. Errors = estimate − official.",
-  "built": "2026-12-07T14:12:45.253Z",
+  "built": "2026-12-14T13:56:13.776Z",
   "models": {
     "v1": {
       "label": "v1 – original (Jul–Oct 2026)",
@@ -101,10 +101,10 @@
       "mean_error_pct": 0.08,
       "within_range": 6,
       "current": {
-        "shares": 626538005,
+        "shares": 616272005,
         "range": [
-          626451021,
-          626768497
+          616185021,
+          616502497
         ]
       }
     },
@@ -116,10 +116,10 @@
       "mean_error_pct": 0.07,
       "within_range": 6,
       "current": {
-        "shares": 626451021,
+        "shares": 616185021,
         "range": [
-          626451021,
-          626451021
+          616185021,
+          616185021
         ]
       }
     },
@@ -131,10 +131,10 @@
       "mean_error_pct": 0.07,
       "within_range": 6,
       "current": {
-        "shares": 626451021,
+        "shares": 616185021,
         "range": [
-          626451021,
-          626451021
+          616185021,
+          616185021
         ]
       }
     },
@@ -146,10 +146,10 @@
       "mean_error_pct": 0.07,
       "within_range": 6,
       "current": {
-        "shares": 626451021,
+        "shares": 616185021,
         "range": [
-          626451021,
-          626451021
+          616185021,
+          616185021
         ]
       }
     },
@@ -161,10 +161,10 @@
       "mean_error_pct": 0.07,
       "within_range": 6,
       "current": {
-        "shares": 626451021,
+        "shares": 616185021,
         "range": [
-          626451021,
-          626451021
+          616185021,
+          616185021
         ]
       }
     },
@@ -176,10 +176,10 @@
       "mean_error_pct": 0.07,
       "within_range": 6,
       "current": {
-        "shares": 626451021,
+        "shares": 616185021,
         "range": [
-          626451021,
-          626451021
+          616185021,
+          616185021
         ]
       }
     },
@@ -191,10 +191,10 @@
       "mean_error_pct": -0.27,
       "within_range": 6,
       "current": {
-        "shares": 626451021,
+        "shares": 616185021,
         "range": [
-          626451021,
-          626451021
+          616185021,
+          616185021
         ]
       }
     },
@@ -206,10 +206,10 @@
       "mean_error_pct": -0.25,
       "within_range": 6,
       "current": {
-        "shares": 626451021,
+        "shares": 616185021,
         "range": [
-          626451021,
-          626451021
+          616185021,
+          616185021
         ]
       }
     },
@@ -221,10 +221,10 @@
       "mean_error_pct": 0.09,
       "within_range": 6,
       "current": {
-        "shares": 626451021,
+        "shares": 616185021,
         "range": [
-          626451021,
-          626451021
+          616185021,
+          616185021
         ]
       }
     },
@@ -236,111 +236,111 @@
       "mean_error_pct": 0.12,
       "within_range": 6,
       "current": {
-        "shares": 626451021,
+        "shares": 616185021,
         "range": [
-          626451021,
-          626451021
+          616185021,
+          616185021
         ]
       }
     }
   },
   "current_estimate": {
     "v1": {
-      "shares": 626623649,
+      "shares": 616357649,
       "range": [
-        626451021,
-        626996424
+        616185021,
+        616750224
       ]
     },
     "v2": {
-      "shares": 626451021,
+      "shares": 616185021,
       "range": [
-        626451021,
-        626451021
+        616185021,
+        616185021
       ]
     },
     "v3": {
-      "shares": 626451021,
+      "shares": 616185021,
       "range": [
-        626451021,
-        626451021
+        616185021,
+        616185021
       ]
     },
     "v3_walkforward": {
-      "shares": 626451021,
+      "shares": 616185021,
       "range": [
-        626451021,
-        626451021
+        616185021,
+        616185021
       ]
     },
     "v3, no carry-forward": {
-      "shares": 626538005,
+      "shares": 616272005,
       "range": [
-        626451021,
-        626768497
+        616185021,
+        616502497
       ]
     },
     "v3, unlimited carry": {
-      "shares": 626451021,
+      "shares": 616185021,
       "range": [
-        626451021,
-        626451021
+        616185021,
+        616185021
       ]
     },
     "v3, carry 2 wk / $5M": {
-      "shares": 626451021,
+      "shares": 616185021,
       "range": [
-        626451021,
-        626451021
+        616185021,
+        616185021
       ]
     },
     "v3, carry 3 wk / $5M": {
-      "shares": 626451021,
+      "shares": 616185021,
       "range": [
-        626451021,
-        626451021
+        616185021,
+        616185021
       ]
     },
     "v3, carry 4 wk / $10M": {
-      "shares": 626451021,
+      "shares": 616185021,
       "range": [
-        626451021,
-        626451021
+        616185021,
+        616185021
       ]
     },
     "v3, carry 8 wk / $25M": {
-      "shares": 626451021,
+      "shares": 616185021,
       "range": [
-        626451021,
-        626451021
+        616185021,
+        616185021
       ]
     },
     "v3 without 10-Q digital-asset timing items": {
-      "shares": 626451021,
+      "shares": 616185021,
       "range": [
-        626451021,
-        626451021
+        616185021,
+        616185021
       ]
     },
     "v3 but ETH = weekly avg × 1.00, no timing items": {
-      "shares": 626451021,
+      "shares": 616185021,
       "range": [
-        626451021,
-        626451021
+        616185021,
+        616185021
       ]
     },
     "v3 but ETH = weekly avg × 1.05, no timing items": {
-      "shares": 626451021,
+      "shares": 616185021,
       "range": [
-        626451021,
-        626451021
+        616185021,
+        616185021
       ]
     },
     "v3 but on-chain prices where tracked": {
-      "shares": 626451021,
+      "shares": 616185021,
       "range": [
-        626451021,
-        626451021
+        616185021,
+        616185021
       ]
     }
   },

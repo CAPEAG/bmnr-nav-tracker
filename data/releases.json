@@ -1808,6 +1808,31 @@
       "x_post": null,
       "press_release": null,
       "notes": "No buyback or share issuance disclosed. Stated 7-day BMNR yield 3.42% per 8-K Ex.99.1 (source of record). Staked ETH unchanged at 5,227,037. Other moonshots at cost $51M (was $50M): +$1M modeled as new cash investment (inferred from the change in the disclosed figure). Form 4s Dec 1 (Lee) and Dec 2 (Sechan) are open-market purchases (code P), not vests: no new shares. No @BitMNR X thread found via X archive search at run time."
+    },
+    {
+      "date": "2026-12-14",
+      "as_of": "2026-12-13",
+      "eth": 6109405,
+      "eth_acquired_reported": 7578,
+      "eth_price_reported": 1478,
+      "btc": 216,
+      "cash_usd": 223000000,
+      "orbs_value_usd": 49000000,
+      "beast_usd": 180000000,
+      "eth_staked": 5227037,
+      "staking_yield_7d": 0.0265,
+      "buyback_shares": 10266000,
+      "buyback_price": 11.81,
+      "other_shares_issued": 0,
+      "disclosed_shares_issued": null,
+      "disclosed_proceeds_usd": null,
+      "investments_usd": 0,
+      "other_moonshots_usd": 51000000,
+      "shares_outstanding_official": null,
+      "sec_8k": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226056596/ex99-1.htm",
+      "x_post": null,
+      "press_release": "https://www.prnewswire.com/news-releases/bitmine-immersion-technologies-bmnr-announces-eth-holdings-reach-6-109-million-tokens-and-total-crypto-and-total-cash--marketable-securities-holdings-of-9-5-billion-302966282.html",
+      "notes": "Buyback 10.266M shares at avg $11.81 (~$121M) per 8-K Ex.99.1 (first buyback in tracker). Stated 7-day BMNR yield 2.65%. Staked ETH unchanged 5,227,037. Other moonshots at cost $51M unchanged. Form 4s Dec 1/Dec 2/Dec 3 are open-market purchases (code P): no vests. @BitMNR X thread not checked (no X access at run time)."
     }
   ]
 }
