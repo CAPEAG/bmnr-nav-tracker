@@ -1,6 +1,6 @@
 {
   "description": "Out-of-sample backtest: each interval starts from an official share count and rolls the weekly estimator forward using only the weekly releases, then compares with the next official count / ATM disclosure. Errors = estimate − official.",
-  "built": "2026-12-14T13:56:13.776Z",
+  "built": "2026-12-21T13:54:35.242Z",
   "models": {
     "v1": {
       "label": "v1 – original (Jul–Oct 2026)",
@@ -249,7 +249,7 @@
       "shares": 616357649,
       "range": [
         616185021,
-        616750224
+        616986945
       ]
     },
     "v2": {

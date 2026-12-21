@@ -1833,6 +1833,34 @@
       "x_post": null,
       "press_release": "https://www.prnewswire.com/news-releases/bitmine-immersion-technologies-bmnr-announces-eth-holdings-reach-6-109-million-tokens-and-total-crypto-and-total-cash--marketable-securities-holdings-of-9-5-billion-302966282.html",
       "notes": "Buyback 10.266M shares at avg $11.81 (~$121M) per 8-K Ex.99.1 (first buyback in tracker). Stated 7-day BMNR yield 2.65%. Staked ETH unchanged 5,227,037. Other moonshots at cost $51M unchanged. Form 4s Dec 1/Dec 2/Dec 3 are open-market purchases (code P): no vests. @BitMNR X thread not checked (no X access at run time)."
+    },
+    {
+      "date": "2026-12-21",
+      "as_of": "2026-12-20",
+      "eth": 6115953,
+      "eth_acquired_reported": 6548,
+      "eth_price_reported": 1518,
+      "btc": 216,
+      "cash_usd": 211000000,
+      "orbs_value_usd": 54000000,
+      "beast_usd": 180000000,
+      "eth_staked": 5227037,
+      "staking_yield_7d": 0.0259,
+      "buyback_shares": 0,
+      "buyback_price": null,
+      "other_shares_issued": 0,
+      "disclosed_shares_issued": null,
+      "disclosed_proceeds_usd": null,
+      "investments_usd": 0,
+      "other_moonshots_usd": 51000000,
+      "bmnp_repurchase_shares": 10276,
+      "bmnp_repurchase_price": 94.51,
+      "bmnp_repurchase_usd": 971217,
+      "shares_outstanding_official": null,
+      "sec_8k": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226057580/ex99-1.htm",
+      "x_post": null,
+      "press_release": "https://www.prnewswire.com/news-releases/bitmine-immersion-technologies-bmnr-announces-eth-holdings-reach-6-116-million-tokens-and-total-crypto-and-total-cash--marketable-securities-holdings-of-9-8-billion-302972652.html",
+      "notes": "No common-stock buyback or share issuance disclosed. Repurchased 10,276 BMNP preferred shares at avg $94.51 ($971,217), recorded as a cash use; liquidation preference reduced by 10,276 × $100 = $1,027,600 (repurchased preferred treated as retired). Stated 7-day BMNR yield 2.59% per 8-K Ex.99.1. Staked ETH unchanged at 5,227,037. Other moonshots at cost $51M unchanged. No new Form 4s on EDGAR since Dec 3. @BitMNR had not posted the holdings thread on X at update time; 8-K is the source of record."
     }
   ]
 }

@@ -47,16 +47,18 @@ export function weekFlows(wk, i, P, kBuyback = 1) {
   const bmnp = P.bmnpPaid ? P.bmnpPaid(prev.as_of, cur.as_of) : (P.bmnp_start && cur.as_of > P.bmnp_start ? P.bmnp_weekly * days / 7 : 0);
   const opex = P.opex_weekly * days / 7 + bmnp;
   const investments = P.include_investments ? cur.investments_usd || 0 : 0;
+  // BMNP preferred shares repurchased (cash use). Reduces the cash surplus / increases the cash need.
+  const prefBuy = cur.bmnp_repurchase_usd || 0;
   const inflows = cur.disclosed_proceeds_usd || 0;
   // other digital-asset cash disclosed in a 10-Q (settlement timing etc.), P.extraCash(i) → { usd, what }
   const xc = P.extraCash ? P.extraCash(i, purchased) : null;
   const extra = xc?.usd || 0;
-  const need = (o, k) => cashChange + ethCostK[k] + extra + bbCost + investments + opex * o - inflows;
+  const need = (o, k) => cashChange + ethCostK[k] + extra + bbCost + investments + prefBuy + opex * o - inflows;
   return {
     days, ethChange, stakedBasis, yld, rewards, purchased, ethCost, ethPrice: ep.price, ethBasis: ep.basis, ethUnc: ep.unc, ethSource: ep.source, ethFactor: ep.factor,
-    bbPrice, bbCost, cashChange, opex, investments, inflows, extraCash: extra, extraWhat: xc?.what,
+    bbPrice, bbCost, cashChange, opex, investments, prefBuy, inflows, extraCash: extra, extraWhat: xc?.what,
     // spending = everything the week's cash paid for; need = spending − cash drop (− disclosed non-common proceeds)
-    spending: ethCost + extra + bbCost + investments + opex,
+    spending: ethCost + extra + bbCost + investments + prefBuy + opex,
     need: [need(0, 0), need(1, 1), need(P.opex_high_multiplier ?? 2, 2)],
     price: [px.bmnr_max, px.bmnr_avg, px.bmnr_min],
   };

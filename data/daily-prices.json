@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-14T13:55:20.635Z",
+  "fetched_at": "2026-12-21T13:51:32.724Z",
   "source": "Yahoo Finance: BMNR and ORBS regular-session daily closes; ETH-USD and BTC-USD at 4:00 PM America/New_York (hourly close of the 3:00–4:00 PM ET bar)",
   "eth_btc_timing": "4:00 PM America/New_York (Yahoo Finance hourly close of the 3:00–4:00 PM ET bar)",
   "days": {
@@ -500,6 +500,36 @@
       "ORBS": 0.486,
       "ETH": 1436.09,
       "BTC": 46501
+    },
+    "2026-12-14": {
+      "BMNR": 11.31,
+      "ORBS": 0.467,
+      "ETH": 1431.5,
+      "BTC": 46470
+    },
+    "2026-12-15": {
+      "BMNR": 10.86,
+      "ORBS": 0.442,
+      "ETH": 1402.12,
+      "BTC": 45359
+    },
+    "2026-12-16": {
+      "BMNR": 10.66,
+      "ORBS": 0.46,
+      "ETH": 1352.66,
+      "BTC": 43761
+    },
+    "2026-12-17": {
+      "BMNR": 12.51,
+      "ORBS": 0.54,
+      "ETH": 1488.47,
+      "BTC": 46062
+    },
+    "2026-12-18": {
+      "BMNR": 12.67,
+      "ORBS": 0.541,
+      "ETH": 1497.9,
+      "BTC": 45609
     }
   }
 }

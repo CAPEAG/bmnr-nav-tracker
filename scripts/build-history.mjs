@@ -375,11 +375,15 @@ for (let i = 0; i < wk.length; i++) {
   const prevE = est[i - 1];
   const sameSeg = prevE && e && prevE.anchor === e.anchor;
   const issued = (k) => (sameSeg ? e.shares[k] - prevE.shares[k] - (cur.other_shares_issued || 0) + (cur.buyback_shares || 0) : null);
-  // BMNP preferred (liquidation preference) is a claim ahead of common from its Jun 10, 2026 issue date
+  // BMNP preferred (liquidation preference) is a claim ahead of common from its Jun 10, 2026 issue date.
+  // Repurchased BMNP shares are treated as retired: liquidation preference falls by $100 × shares repurchased through this as-of date.
   const prefOn = H.preferred && cur.as_of >= H.preferred.issued;
+  const prefIssuedShares = H.preferred ? (H.preferred.shares_issued ?? H.preferred.shares) : 0;
+  const prefBought = rel.filter((x) => x.as_of <= cur.as_of).reduce((t, x) => t + (x.bmnp_repurchase_shares || 0), 0);
+  const prefNow = prefOn ? { ...H.preferred, shares: prefIssuedShares - prefBought, liquidation_usd: (prefIssuedShares - prefBought) * (H.preferred.liquidation_pref_per_share ?? 100) } : null;
   const bk = bookFor(cur);
   const h = { eth: cur.eth, btc: cur.btc, cash_usd: cur.cash_usd, orbs: { shares: 1 }, beast_usd: bk.beast_usd, other_assets_usd: bk.other_assets_usd, shares_outstanding: Math.round(e.shares[1]),
-    preferred: prefOn ? H.preferred : null, debt_usd: H.debt_usd || 0, liabilities_usd: bk.liabilities_ex_cvi_usd, cvi_warrant: bk.cvi_warrants, warrants_tsm: bk.warrants_tsm, dividends: DIV, as_of: cur.as_of };
+    preferred: prefNow, debt_usd: H.debt_usd || 0, liabilities_usd: bk.liabilities_ex_cvi_usd, cvi_warrant: bk.cvi_warrants, warrants_tsm: bk.warrants_tsm, dividends: DIV, as_of: cur.as_of };
   const nav = computeNav(h, { ETH: cur.eth_price_reported, BTC: px.btc_close, BMNR: px.bmnr_close, ORBS: cur.orbs_value_usd, date: cur.as_of });
   const row = Object.fromEntries(nav.rows.map((x) => [x.key, x]));
   const cpIn = [...(interpWeek.has(i) ? ESC.points_in_week(i).map((c) => ({ date: c.date, shares: c.shares, basis: c.basis, url: c.url, used_as_anchor: true, derived: c.derived || undefined })) : []),
@@ -410,7 +414,7 @@ for (let i = 0; i < wk.length; i++) {
     buyback_cost: f ? r(f.bbCost) : null,
     cash_prev: f && cashKnown ? cur.cash_usd - f.cashChange : null, cash: cur.cash_usd, cash_change: f && cashKnown ? f.cashChange : null,
     cash_disclosed: cur.cash_disclosed === false ? false : undefined, btc_disclosed: cur.btc_disclosed === false ? false : undefined,
-    est_cash_opex: f ? r(f.opex) : null, investments: cur.investments_usd || 0, disclosed_proceeds: cur.disclosed_proceeds_usd,
+    est_cash_opex: f ? r(f.opex) : null, investments: cur.investments_usd || 0, bmnp_repurchase_usd: cur.bmnp_repurchase_usd || undefined, bmnp_repurchase_shares: cur.bmnp_repurchase_shares || undefined, disclosed_proceeds: cur.disclosed_proceeds_usd,
     est_spending: f ? r(f.spending) : null,
     cash_shortfall: f && !iw ? r(f.need[1]) : null, // spending − cash drop − disclosed non-common proceeds (negative = surplus)
     cash_shortfall_range: f && !iw ? [r(f.need[0]), r(f.need[2])] : null,
@@ -456,7 +460,8 @@ for (let i = 1; i < out.length; i++) {
   const navBefore = (p.nav.net - p.eth * p.snapshot_prices.ETH + p.eth * ethAvg) / S0; // NAV net of preferred
   // BMNP issued: net cash proceeds − liquidation preference added (issued at $80 vs $100 → dilutive to common)
   const prefAdded = (s.preferred_usd || 0) - (p.preferred_usd || 0);
-  const prefUsd = prefAdded ? (s.disclosed_proceeds || 0) - prefAdded : 0;
+  // Issuance: net proceeds − preference added. Repurchase: preference retired − cash paid (bought below the $100 stated amount).
+  const prefUsd = prefAdded > 0 ? (s.disclosed_proceeds || 0) - prefAdded : prefAdded < 0 ? -prefAdded - (wk[i].cur.bmnp_repurchase_usd || 0) : 0;
   const reanchor = s.est_shares_issued == null;
   const atm = reanchor ? Math.max(0, f.need[1]) / f.price[1] : s.est_shares_issued;
   const other = s.other_shares_issued || 0, bb = s.buyback_shares || 0;
@@ -505,6 +510,14 @@ const latestCp = cps.filter((c) => c.use_as_anchor !== false).at(-1);
 H.shares_official = { shares: latestCp.shares, date: latestCp.date, source: latestCp.source, url: latestCp.url, next_expected: H.shares_official?.next_expected };
 H.orbs.reported_value_usd = lr.orbs_value_usd;
 H.dividends = DIV;
+if (H.preferred) {
+  const issued = H.preferred.shares_issued ?? H.preferred.shares;
+  const bought = rel.reduce((t, x) => t + (x.bmnp_repurchase_shares || 0), 0);
+  H.preferred.shares_issued = issued;
+  H.preferred.shares = issued - bought;
+  H.preferred.liquidation_usd = H.preferred.shares * (H.preferred.liquidation_pref_per_share ?? 100);
+  if (bought) H.preferred.repurchased_shares = bought;
+}
 // Run rate for the accrual since the last report: 13-week average of Bitmine's stated 7-day yields.
 const ysAll = rel.filter((x) => x.staking_yield_7d).map((x) => x.staking_yield_7d), ys13 = ysAll.slice(-13);
 H.assumptions.weekly_staking_yield = Number((ys13.reduce((t, x) => t + x, 0) / ys13.length).toFixed(5));

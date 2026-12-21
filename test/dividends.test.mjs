@@ -105,7 +105,8 @@ test('computeNav adds dividend liabilities on top of filed liabilities and the $
   const common = h.shares_outstanding * 0.01;
   assert.ok(Math.abs(nav.dividends.common_usd - common) < 1);
   assert.equal(nav.dividends.bmnp_usd, Math.round(daily * 2 * 100) / 100);
-  assert.equal(nav.net, nav.full - 350_000_000 - nav.liab);
+  // Preference is the BMNP liquidation preference currently outstanding (falls when BMNP shares are repurchased).
+  assert.equal(nav.net, nav.full - h.preferred.liquidation_usd - nav.liab);
   assert.ok(nav.liab > common);
   // after the Dec 29, 2026 common payment the common liability is gone; BMNP still accrues
   const after = computeNav(h, { ...px, date: '2026-12-29' });

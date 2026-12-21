@@ -124,6 +124,7 @@ Business Day if Friday is not a Business Day.
   Jun 12, Jun 18, Jun 22, Aug 14 and Dec 7, 2026 8-Ks. Div #3 (pay Jul 6, 2026, $0.2639/share) is reconstructed from the
   CoD Friday-or-next-business-day rule (Jul 3, 2026 was Independence Day observed) and is flagged; it is required for the
   FY2026 10-K preferred dividends paid ($7,296K) to match installments #1–#11.
+  When a weekly release reports BMNP shares repurchased, the cash paid (`bmnp_repurchase_usd`) is a cash use in the share-count model, and the liquidation preference deducted from NAV falls by $100 × shares repurchased from that week's as-of date (repurchased preferred treated as retired). The Dec 21, 2026 release reported 10,276 BMNP shares bought at an average $94.51 ($971,217), so the preference is $348,972,400 from Dec 20, 2026. Dividend accrual still uses the issued 3,500,000-share count; the difference is about $271 a day.
 
 **Liabilities**: every weekly snapshot deducts total liabilities from the latest filed balance sheet on or before it, held at the filed value until the next filing (`holdings.json → book_values.history`, then `book_values.liabilities`). The table shows filed totals; the CVI warrant line in each is replaced by the weekly Black-Scholes value (see Warrants):
 
