@@ -169,14 +169,14 @@
       }
     ],
     "buyback_aggregate": {
-      "shares": 22900000,
-      "avg_price": 17.48,
-      "amount": 399600000,
-      "as_of": "2026-10-25",
-      "note": "'In 2026, Bitmine has repurchased 22.9 million common shares, at an average price of $17.48 or an aggregate amount of $399.6 million' (Oct 26, 2026 release). Used to calibrate undisclosed weekly buyback prices.",
-      "url": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226048429/ex99-1.htm"
+      "shares": 35100000,
+      "avg_price": 15.58,
+      "amount": 547300000,
+      "as_of": "2026-12-27",
+      "note": "'Bitmine repurchased 35.1 million shares of its common stock (NYSE: BMNR) so far in calendar year 2026, at an average price of $15.58, or $547.3 million in total' (Dec 28, 2026 release). Used to calibrate undisclosed weekly buyback prices.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226058342/ex99-1.htm"
     },
-    "buyback_price_calibration_k": 1.0049,
+    "buyback_price_calibration_k": 1.003,
     "weekly_cash_opex_usd": 1969051,
     "weekly_cash_opex_source": "Net operating cash outflow Dec 1, 2025 – Aug 31, 2026 = FY2026 operating cash flow (−$305.149M, 10-K) − Sep–Nov (−$228.356M, 10-Q Nov 30, 2025) = −$76.793M over 39 weeks = $1,969,051/wk. Same rule as before (treasury-era operating cash flow), now with the Jun–Aug quarter (−$17.557M). Already net of interest income and cash service revenue. Previously $2,278,000 (Dec–May, 26 weeks). (v1 used $3,257,538 = Mar–May G&A − SBC + cost of sales ÷ 13.)",
     "bmnp_weekly_dividend_source": "The cash model charges actual BMNP payments in the week they are paid (data/dividends.json), not this flat $646,450/week regular installment.",
@@ -10310,26 +10310,26 @@
       "other_digital_asset_cash_note": "Jun–Aug 2026: cash paid for digital assets $866,079K (FY $12,553,572K − 9-month $11,687,493K) − ETH additions $837,756K − other digital-asset purchases $2,542K = $25,781K. FY BTC purchases were $350K (3 BTC); any remaining gap is unexplained timing. Spread over the quarter's weeks in proportion to ETH bought.",
       "est_purchase_cost": 14296194,
       "buyback_shares": 6100000,
-      "buyback_price": 16.8784,
-      "buyback_price_basis": "assumed: week avg close × 1.0049 (calibrated to disclosed $399.6M aggregate)",
-      "buyback_cost": 102958525,
+      "buyback_price": 16.8468,
+      "buyback_price_basis": "assumed: week avg close × 1.0030 (calibrated to disclosed $547.3M aggregate)",
+      "buyback_cost": 102765503,
       "cash_prev": 385000000,
       "cash": 268000000,
       "cash_change": -117000000,
       "est_cash_opex": 2615501,
       "investments": 0,
       "disclosed_proceeds": null,
-      "est_spending": 120414676,
-      "cash_shortfall": 3414676,
+      "est_spending": 120221655,
+      "cash_shortfall": 3221655,
       "cash_shortfall_range": [
-        799175,
-        6030177
+        606154,
+        5837156
       ],
       "surplus_from_prior": 0,
-      "funded_by_shares": 3414676,
+      "funded_by_shares": 3221655,
       "funded_by_shares_range": [
         0,
-        6030177
+        5837156
       ],
       "surplus_carried_out": 0,
       "assumed_issue_price": 16.796,
@@ -10337,16 +10337,16 @@
         15.79,
         17.74
       ],
-      "est_shares_issued": 203303,
+      "est_shares_issued": 191811,
       "est_shares_issued_range": [
         0,
-        381898
+        369674
       ],
       "other_shares_issued": 22762,
-      "shares_outstanding": 591988316,
+      "shares_outstanding": 591976824,
       "shares_outstanding_range": [
         591665434,
-        592396448
+        592384224
       ],
       "shares_basis": "estimate",
       "shares_anchor": {
@@ -10402,13 +10402,13 @@
         }
       ],
       "tsm_shares": 1874757,
-      "per_share_shares": 593863073,
+      "per_share_shares": 593851581,
       "nav": {
         "full": 11809684024,
         "net": 11431275705,
         "crypto": 11555474024,
         "eth": 11273882472,
-        "ev": 9459097918,
+        "ev": 9458916459,
         "nav_ex_cash": 11541684024
       },
       "nav_per_share": 19.25,
@@ -10428,7 +10428,7 @@
         "eth": 0.832,
         "ev_to_nav_ex_cash": 0.82
       },
-      "eth_per_share": 0.0097762,
+      "eth_per_share": 0.0097764,
       "sec_8k": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226034720/ex99-1.htm",
       "x_post": "https://x.com/BitMNR/status/2081719755296133365",
       "notes": "Buyback 6.1M shares (price not disclosed). +22,620 shares from director RSU vesting on Jul 23 (Form 4s). +142 Tsang RSU vest Jul 23 (Form 4 filed Oct 26, 2026).",
@@ -10436,24 +10436,24 @@
         "basis": "estimate (v3 model)",
         "reanchor": false,
         "nav_per_share_before": 18.8545,
-        "atm_shares": 203303,
+        "atm_shares": 191811,
         "mnav_at_issue": 0.891,
         "usd_per_share": {
-          "issuance": -0.0008,
-          "buybacks": 0.0204,
+          "issuance": -0.0007,
+          "buybacks": 0.0207,
           "staking": 0.0079,
           "other": -0.0043,
-          "total": 0.0232,
+          "total": 0.0235,
           "actual_change": 0.7,
-          "market": 0.6768
+          "market": 0.6765
         },
         "eth_per_share": {
-          "capital": 0.000108568,
+          "capital": 0.000108758,
           "staking": 0.000004051,
           "premium": 6.8e-8,
           "reanchor": 0,
-          "total": 0.000112686,
-          "actual_change": 0.000112686
+          "total": 0.000112876,
+          "actual_change": 0.000112876
         }
       }
     },
@@ -10501,26 +10501,26 @@
       "other_digital_asset_cash_note": "Jun–Aug 2026: cash paid for digital assets $866,079K (FY $12,553,572K − 9-month $11,687,493K) − ETH additions $837,756K − other digital-asset purchases $2,542K = $25,781K. FY BTC purchases were $350K (3 BTC); any remaining gap is unexplained timing. Spread over the quarter's weeks in proportion to ETH bought.",
       "est_purchase_cost": 15000898,
       "buyback_shares": 4500000,
-      "buyback_price": 17.5738,
-      "buyback_price_basis": "assumed: week avg close × 1.0049 (calibrated to disclosed $399.6M aggregate)",
-      "buyback_cost": 79082296,
+      "buyback_price": 17.5409,
+      "buyback_price_basis": "assumed: week avg close × 1.0030 (calibrated to disclosed $547.3M aggregate)",
+      "buyback_cost": 78934036,
       "cash_prev": 268000000,
       "cash": 173000000,
       "cash_change": -95000000,
       "est_cash_opex": 2615501,
       "investments": 0,
       "disclosed_proceeds": null,
-      "est_spending": 97263468,
-      "cash_shortfall": 2263468,
+      "est_spending": 97115208,
+      "cash_shortfall": 2115208,
       "cash_shortfall_range": [
-        -352033,
-        4878969
+        -500293,
+        4730709
       ],
       "surplus_from_prior": 0,
-      "funded_by_shares": 2263468,
+      "funded_by_shares": 2115208,
       "funded_by_shares_range": [
         0,
-        4878969
+        4730709
       ],
       "surplus_carried_out": 0,
       "assumed_issue_price": 17.488,
@@ -10528,16 +10528,16 @@
         16.59,
         18.08
       ],
-      "est_shares_issued": 129430,
+      "est_shares_issued": 120952,
       "est_shares_issued_range": [
         0,
-        294091
+        285154
       ],
       "other_shares_issued": 0,
-      "shares_outstanding": 587617746,
+      "shares_outstanding": 587597776,
       "shares_outstanding_range": [
         587165434,
-        588190539
+        588169378
       ],
       "shares_basis": "estimate",
       "shares_anchor": {
@@ -10593,19 +10593,19 @@
         }
       ],
       "tsm_shares": 1960716,
-      "per_share_shares": 589578462,
+      "per_share_shares": 589558492,
       "nav": {
         "full": 11340370776,
         "net": 10961876041,
         "crypto": 11086160776,
         "eth": 10899888440,
-        "ev": 10364915816,
+        "ev": 10364570734,
         "nav_ex_cash": 11167370776
       },
       "nav_per_share": 18.59,
-      "nav_per_share_gross": 19.23,
+      "nav_per_share_gross": 19.24,
       "nav_per_share_all": {
-        "full": 19.23,
+        "full": 19.24,
         "net": 18.59,
         "crypto": 18.8,
         "eth": 18.49
@@ -10619,32 +10619,32 @@
         "eth": 0.935,
         "ev_to_nav_ex_cash": 0.928
       },
-      "eth_per_share": 0.0098666,
+      "eth_per_share": 0.009867,
       "sec_8k": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226035752/ex99-1.htm",
       "x_post": "https://x.com/BitMNR/status/2084257549889524151",
       "notes": "Buyback 4.5M shares (price not disclosed); 16.1M repurchased since July 1. (X post typo: '55,797,813 ETH'.)",
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 18.7348,
-        "atm_shares": 129430,
+        "nav_per_share_before": 18.7352,
+        "atm_shares": 120952,
         "mnav_at_issue": 0.933,
         "usd_per_share": {
           "issuance": -0.0003,
-          "buybacks": 0.0089,
+          "buybacks": 0.0091,
           "staking": 0.0077,
           "other": -0.0043,
-          "total": 0.012,
+          "total": 0.0123,
           "actual_change": -0.66,
-          "market": -0.672
+          "market": -0.6723
         },
         "eth_per_share": {
-          "capital": 0.000086226,
+          "capital": 0.000086372,
           "staking": 0.000004112,
           "premium": 7.2e-8,
           "reanchor": 0,
-          "total": 0.00009041,
-          "actual_change": 0.00009041
+          "total": 0.000090556,
+          "actual_change": 0.000090556
         }
       }
     },
@@ -10683,28 +10683,28 @@
       "other_digital_asset_cash_note": "Jun–Aug 2026: cash paid for digital assets $866,079K (FY $12,553,572K − 9-month $11,687,493K) − ETH additions $837,756K − other digital-asset purchases $2,542K = $25,781K. FY BTC purchases were $350K (3 BTC); any remaining gap is unexplained timing. Spread over the quarter's weeks in proportion to ETH bought.",
       "est_purchase_cost": 9363406,
       "buyback_shares": 3000000,
-      "buyback_price": 18.3034,
-      "buyback_price_basis": "assumed: week avg close × 1.0049 (calibrated to disclosed $399.6M aggregate)",
-      "buyback_cost": 54910222,
+      "buyback_price": 18.2691,
+      "buyback_price_basis": "assumed: week avg close × 1.0030 (calibrated to disclosed $547.3M aggregate)",
+      "buyback_cost": 54807279,
       "cash_prev": 173000000,
       "cash": 104000000,
       "cash_change": -69000000,
       "est_cash_opex": 2615501,
       "investments": 0,
       "disclosed_proceeds": null,
-      "est_spending": 67293905,
-      "cash_shortfall": -1706095,
+      "est_spending": 67190962,
+      "cash_shortfall": -1809038,
       "cash_shortfall_range": [
-        -4321596,
-        909406
+        -4424539,
+        806463
       ],
       "surplus_from_prior": 0,
       "funded_by_shares": 0,
       "funded_by_shares_range": [
         0,
-        909406
+        806463
       ],
-      "surplus_carried_out": 1706095,
+      "surplus_carried_out": 1809038,
       "assumed_issue_price": 18.214,
       "bmnr_week_range": [
         17.42,
@@ -10713,13 +10713,13 @@
       "est_shares_issued": 0,
       "est_shares_issued_range": [
         0,
-        52205
+        46295
       ],
       "other_shares_issued": 0,
-      "shares_outstanding": 584617746,
+      "shares_outstanding": 584597776,
       "shares_outstanding_range": [
         584165434,
-        585242744
+        585215673
       ],
       "shares_basis": "estimate",
       "shares_anchor": {
@@ -10775,13 +10775,13 @@
         }
       ],
       "tsm_shares": 2035255,
-      "per_share_shares": 586653001,
+      "per_share_shares": 586633031,
       "nav": {
         "full": 11572263768,
         "net": 11193653509,
         "crypto": 11310053768,
         "eth": 11192498864,
-        "ev": 11286809484,
+        "ev": 11286433649,
         "nav_ex_cash": 11468263768
       },
       "nav_per_share": 19.08,
@@ -10801,32 +10801,32 @@
         "eth": 0.986,
         "ev_to_nav_ex_cash": 0.984
       },
-      "eth_per_share": 0.00993,
+      "eth_per_share": 0.0099303,
       "sec_8k": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226036757/ex99-1.htm",
       "x_post": "https://x.com/BitMNR/status/2086800660868042869",
       "notes": "Buyback 3.0M shares (price not disclosed); 19.1M since July 1. Note: reported 'acquired 7,391 ETH' but holdings rose 7,425 ETH (34 ETH gap in the release).",
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 18.8156,
+        "nav_per_share_before": 18.8162,
         "atm_shares": 0,
         "mnav_at_issue": 0.968,
         "usd_per_share": {
           "issuance": 0,
-          "buybacks": 0.0026,
+          "buybacks": 0.0028,
           "staking": 0.0081,
           "other": -0.0044,
-          "total": 0.0064,
+          "total": 0.0065,
           "actual_change": 0.49,
-          "market": 0.4836
+          "market": 0.4835
         },
         "eth_per_share": {
-          "capital": 0.000059077,
+          "capital": 0.000059081,
           "staking": 0.00000421,
           "premium": 4.5e-8,
           "reanchor": 0,
-          "total": 0.000063332,
-          "actual_change": 0.000063332
+          "total": 0.000063336,
+          "actual_change": 0.000063336
         }
       }
     },
@@ -10873,26 +10873,26 @@
       "other_digital_asset_cash_note": "Jun–Aug 2026: cash paid for digital assets $866,079K (FY $12,553,572K − 9-month $11,687,493K) − ETH additions $837,756K − other digital-asset purchases $2,542K = $25,781K. FY BTC purchases were $350K (3 BTC); any remaining gap is unexplained timing. Spread over the quarter's weeks in proportion to ETH bought.",
       "est_purchase_cost": 13983935,
       "buyback_shares": 1700000,
-      "buyback_price": 18.1788,
-      "buyback_price_basis": "assumed: week avg close × 1.0049 (calibrated to disclosed $399.6M aggregate)",
-      "buyback_cost": 30903958,
+      "buyback_price": 18.1447,
+      "buyback_price_basis": "assumed: week avg close × 1.0030 (calibrated to disclosed $547.3M aggregate)",
+      "buyback_cost": 30846020,
       "cash_prev": 104000000,
       "cash": 78000000,
       "cash_change": -26000000,
       "est_cash_opex": 2615501,
       "investments": 0,
       "disclosed_proceeds": null,
-      "est_spending": 48039442,
-      "cash_shortfall": 22039442,
+      "est_spending": 47981505,
+      "cash_shortfall": 21981505,
       "cash_shortfall_range": [
-        19423941,
-        24654943
+        19366004,
+        24597006
       ],
-      "surplus_from_prior": 1706095,
-      "funded_by_shares": 20333347,
+      "surplus_from_prior": 1809038,
+      "funded_by_shares": 20172467,
       "funded_by_shares_range": [
-        14750312,
-        24654943
+        14441172,
+        24597006
       ],
       "surplus_carried_out": 0,
       "assumed_issue_price": 18.09,
@@ -10900,16 +10900,16 @@
         17.89,
         18.29
       ],
-      "est_shares_issued": 1124010,
+      "est_shares_issued": 1115117,
       "est_shares_issued_range": [
-        806469,
-        1378141
+        789567,
+        1374903
       ],
       "other_shares_issued": 0,
-      "shares_outstanding": 584041756,
+      "shares_outstanding": 584012893,
       "shares_outstanding_range": [
-        583271902,
-        584920885
+        583255000,
+        584890576
       ],
       "shares_basis": "estimate",
       "shares_anchor": {
@@ -10965,13 +10965,13 @@
         }
       ],
       "tsm_shares": 2001022,
-      "per_share_shares": 586042778,
+      "per_share_shares": 586013915,
       "nav": {
         "full": 11365512692,
         "net": 10987027087,
         "crypto": 11099302692,
         "eth": 11008105452,
-        "ev": 10867653433,
+        "ev": 10867131590,
         "nav_ex_cash": 11287512692
       },
       "nav_per_share": 18.75,
@@ -10988,35 +10988,35 @@
         "full": 0.932,
         "net": 0.964,
         "crypto": 0.955,
-        "eth": 0.963,
+        "eth": 0.962,
         "ev_to_nav_ex_cash": 0.963
       },
-      "eth_per_share": 0.0099568,
+      "eth_per_share": 0.0099573,
       "sec_8k": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226038652/ex99-1.htm",
       "x_post": "https://x.com/BitMNR/status/2089359803722219771",
       "notes": "Buyback 1.7M shares (price not disclosed); 20.8M since July 1 — last buyback until Oct. BTC 210 per 8-K (the X post says 209).",
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 18.6557,
-        "atm_shares": 1124010,
+        "nav_per_share_before": 18.6564,
+        "atm_shares": 1115117,
         "mnav_at_issue": 0.97,
         "usd_per_share": {
           "issuance": -0.0011,
-          "buybacks": 0.0014,
+          "buybacks": 0.0015,
           "staking": 0.0079,
           "other": -0.0044,
-          "total": 0.0039,
+          "total": 0.004,
           "actual_change": -0.33,
-          "market": -0.3339
+          "market": -0.334
         },
         "eth_per_share": {
-          "capital": 0.000022539,
+          "capital": 0.000022692,
           "staking": 0.000004182,
           "premium": 6.8e-8,
           "reanchor": 0,
-          "total": 0.000026788,
-          "actual_change": 0.000026788
+          "total": 0.000026941,
+          "actual_change": 0.000026941
         }
       }
     },
@@ -11088,10 +11088,10 @@
         16661200
       ],
       "other_shares_issued": 0,
-      "shares_outstanding": 598894251,
+      "shares_outstanding": 598865388,
       "shares_outstanding_range": [
-        596383410,
-        601582084
+        596366508,
+        601551775
       ],
       "shares_basis": "estimate",
       "shares_anchor": {
@@ -11147,13 +11147,13 @@
         }
       ],
       "tsm_shares": 2182165,
-      "per_share_shares": 601076416,
+      "per_share_shares": 601047553,
       "nav": {
         "full": 14874700360,
         "net": 14495586053,
         "crypto": 14592490360,
         "eth": 14268170840,
-        "ev": 13764574567,
+        "ev": 13763915625,
         "nav_ex_cash": 14566700360
       },
       "nav_per_share": 24.12,
@@ -11173,7 +11173,7 @@
         "eth": 0.962,
         "ev_to_nav_ex_cash": 0.945
       },
-      "eth_per_share": 0.009764,
+      "eth_per_share": 0.0097645,
       "funding_flag": "funding source undisclosed; modeled as ATM equity",
       "sec_8k": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226039789/ex99-1.htm",
       "x_post": "https://x.com/BitMNR/status/2091866729651552553",
@@ -11181,11 +11181,11 @@
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 22.4488,
+        "nav_per_share_before": 22.4499,
         "atm_shares": 14852495,
         "mnav_at_issue": 0.906,
         "usd_per_share": {
-          "issuance": -0.0525,
+          "issuance": -0.0526,
           "buybacks": 0,
           "staking": 0.0103,
           "other": -0.0038,
@@ -11194,12 +11194,12 @@
           "market": 5.4161
         },
         "eth_per_share": {
-          "capital": -0.000197217,
+          "capital": -0.000197239,
           "staking": 0.000004204,
           "premium": 2.65e-7,
           "reanchor": 0,
-          "total": -0.000192748,
-          "actual_change": -0.000192748
+          "total": -0.00019277,
+          "actual_change": -0.00019277
         }
       }
     },
@@ -11280,10 +11280,10 @@
         15422183
       ],
       "other_shares_issued": 0,
-      "shares_outstanding": 613672534,
+      "shares_outstanding": 613643671,
       "shares_outstanding_range": [
-        610500342,
-        617004267
+        610483440,
+        616973958
       ],
       "shares_basis": "estimate",
       "shares_anchor": {
@@ -11339,21 +11339,21 @@
         }
       ],
       "tsm_shares": 2210265,
-      "per_share_shares": 615882799,
+      "per_share_shares": 615853936,
       "nav": {
         "full": 15652064070,
         "net": 15268513820,
         "crypto": 15375078070,
         "eth": 14817692232,
-        "ev": 14467010626,
+        "ev": 14466323686,
         "nav_ex_cash": 15111064070
       },
       "nav_per_share": 24.79,
-      "nav_per_share_gross": 25.41,
+      "nav_per_share_gross": 25.42,
       "nav_per_share_all": {
-        "full": 25.41,
+        "full": 25.42,
         "net": 24.79,
-        "crypto": 24.96,
+        "crypto": 24.97,
         "eth": 24.06
       },
       "mnav": 0.96,
@@ -11365,7 +11365,7 @@
         "eth": 0.989,
         "ev_to_nav_ex_cash": 0.957
       },
-      "eth_per_share": 0.0096161,
+      "eth_per_share": 0.0096165,
       "funding_flag": "funding source undisclosed; modeled as ATM equity",
       "sec_8k": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226040741/ex99-1.htm",
       "x_post": "https://x.com/BitMNR/status/2094412891323593143",
@@ -11373,9 +11373,9 @@
       "accretion": {
         "basis": "estimate (v3 model)",
         "reanchor": false,
-        "nav_per_share_before": 24.4514,
+        "nav_per_share_before": 24.4526,
         "atm_shares": 14778283,
-        "mnav_at_issue": 1.009,
+        "mnav_at_issue": 1.008,
         "usd_per_share": {
           "issuance": 0.005,
           "buybacks": 0,
@@ -11386,12 +11386,12 @@
           "market": 0.6579
         },
         "eth_per_share": {
-          "capital": -0.000152496,
+          "capital": -0.000152514,
           "staking": 0.000004103,
           "premium": 4.4e-7,
           "reanchor": 0,
-          "total": -0.000147952,
-          "actual_change": -0.000147952
+          "total": -0.000147971,
+          "actual_change": -0.000147971
         }
       }
     },
@@ -11580,7 +11580,7 @@
       "accretion": {
         "basis": "estimate (week re-anchored to an official filed count; ATM issuance from the model)",
         "reanchor": true,
-        "nav_per_share_before": 24.4408,
+        "nav_per_share_before": 24.442,
         "atm_shares": 4748149,
         "mnav_at_issue": 1.008,
         "usd_per_share": {
@@ -11593,12 +11593,12 @@
           "market": -0.0785
         },
         "eth_per_share": {
-          "capital": -0.00003313,
+          "capital": -0.000033134,
           "staking": 0.000004559,
           "premium": 9.4e-8,
-          "reanchor": 0.000021118,
-          "total": -0.00000736,
-          "actual_change": -0.00000736
+          "reanchor": 0.000020669,
+          "total": -0.000007812,
+          "actual_change": -0.000007812
         }
       }
     },
@@ -14493,71 +14493,242 @@
           "actual_change": 0.000010627
         }
       }
+    },
+    {
+      "date": "2026-12-28",
+      "as_of": "2026-12-27",
+      "days": 7,
+      "eth": 6117059,
+      "eth_change": 1106,
+      "eth_acquired_reported": 1106,
+      "eth_staked": 5227037,
+      "staking_yield_7d": 0.0257,
+      "staking_yield_used": 0.0257,
+      "staking_yield_basis": "Bitmine stated",
+      "staking_yield_check": {
+        "cesr": 0.02512,
+        "window": [
+          "2026-12-21",
+          "2026-12-27"
+        ],
+        "days": 7,
+        "min_daily": 0.02479,
+        "max_daily": 0.02527,
+        "diff_vs_stated_pt": -0.06,
+        "flagged": false
+      },
+      "est_staking_eth": 2576,
+      "est_purchased_eth": 0,
+      "eth_week_avg": 1551.18,
+      "eth_price_used": 1547.61,
+      "eth_price_basis": "assumed",
+      "eth_price_source": "weekly avg × 0.9977 (pooled 10-Q factor, 4 quarters)",
+      "eth_price_factor": 0.9977,
+      "eth_price_range": [
+        1532.13,
+        1563.08
+      ],
+      "est_purchase_cost": 0,
+      "buyback_shares": 2000052,
+      "buyback_price": 13.48,
+      "buyback_price_basis": "disclosed",
+      "buyback_cost": 26960701,
+      "cash_prev": 211000000,
+      "cash": 185000000,
+      "cash_change": -26000000,
+      "est_cash_opex": 1969051,
+      "investments": 0,
+      "bmnp_repurchase_usd": 218387,
+      "bmnp_repurchase_shares": 2266,
+      "disclosed_proceeds": null,
+      "est_spending": 29148139,
+      "cash_shortfall": 3148139,
+      "cash_shortfall_range": [
+        1179088,
+        5117190
+      ],
+      "surplus_from_prior": 3148139,
+      "funded_by_shares": 0,
+      "funded_by_shares_range": [
+        0,
+        2081111
+      ],
+      "surplus_carried_out": 1851861,
+      "assumed_issue_price": 13.1025,
+      "bmnr_week_range": [
+        12.73,
+        13.7
+      ],
+      "est_shares_issued": 0,
+      "est_shares_issued_range": [
+        0,
+        163481
+      ],
+      "other_shares_issued": 0,
+      "shares_outstanding": 614184969,
+      "shares_outstanding_range": [
+        614184969,
+        614348450
+      ],
+      "shares_basis": "estimate",
+      "shares_anchor": {
+        "date": "2026-11-04",
+        "shares": 626451021,
+        "weeks_since": 7
+      },
+      "btc": 216,
+      "orbs_value": 59000000,
+      "beast_value": 186024000,
+      "other_assets_value": 60962000,
+      "snapshot_prices": {
+        "ETH": 1570,
+        "BTC": 49237,
+        "BMNR": 13.7,
+        "BMNR_date": "2026-12-24"
+      },
+      "preferred_usd": 348745800,
+      "debt_usd": 0,
+      "liabilities_usd": 39353103.69,
+      "common_dividend_payable_usd": 6141849.69,
+      "bmnp_dividends_accrued_usd": 831250,
+      "liabilities_ex_cvi_usd": 32380000,
+      "liabilities_filed_usd": 33737000,
+      "cvi_warrant": {
+        "count": 10435430,
+        "issued": "2025-09-22",
+        "expiry": "2027-03-22",
+        "strike": 87.48,
+        "rate": 0.0397,
+        "vol": 0.75,
+        "div": 0.0004,
+        "inputs_from": "2026-08-31",
+        "as_of": "2026-12-27"
+      },
+      "cvi_warrant_liability": {
+        "usd": 4,
+        "per_warrant": 0,
+        "bmnr": 13.7,
+        "term_years": 0.233,
+        "inputs_from": "2026-08-31",
+        "filed_value_in_effect_usd": 1357000
+      },
+      "warrants_tsm": [
+        {
+          "name": "Strategic Advisor + Placement Agent warrants ($5.40)",
+          "count": 2820774,
+          "strike": 5.4
+        },
+        {
+          "name": "Representative warrants ($10.00)",
+          "count": 50875,
+          "strike": 10
+        }
+      ],
+      "tsm_shares": 1722676,
+      "per_share_shares": 615907645,
+      "nav": {
+        "full": 10105403822,
+        "net": 9717304918,
+        "crypto": 9799417822,
+        "eth": 9603782630,
+        "ev": 8601680537,
+        "nav_ex_cash": 9920403822
+      },
+      "nav_per_share": 15.78,
+      "nav_per_share_gross": 16.41,
+      "nav_per_share_all": {
+        "full": 16.41,
+        "net": 15.78,
+        "crypto": 15.91,
+        "eth": 15.59
+      },
+      "mnav": 0.868,
+      "mnav_gross": 0.835,
+      "mnav_all": {
+        "full": 0.835,
+        "net": 0.868,
+        "crypto": 0.861,
+        "eth": 0.879,
+        "ev_to_nav_ex_cash": 0.867
+      },
+      "eth_per_share": 0.0099596,
+      "sec_8k": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226058342/ex99-1.htm",
+      "x_post": null,
+      "notes": "Common buyback: release says approximately 2 million shares at avg $13.48, aggregate $26,960,700. Share count recorded as 2,000,052 = round($26,960,700 / $13.48), which reproduces the disclosed aggregate within $1 (2,000,000 x $13.48 = $26,960,000). ETH acquired not stated in the release; 1,106 is the change in reported holdings (6,117,059 - 6,115,953). Repurchased 2,266 BMNP preferred shares at avg $96.38 ($218,387), recorded as a cash use; liquidation preference reduced by 2,266 x $100 = $226,600 (repurchased preferred treated as retired). Stated 7-day BMNR yield 2.57% per 8-K Ex.99.1. Staked ETH unchanged at 5,227,037. Other moonshots at cost $51M unchanged. Beast stake $180M and Eightco/ORBS $59M as reported. No new Form 4s on EDGAR since Dec 3. @BitMNR had not posted the holdings thread on X at update time; 8-K is the source of record. Cumulative 2026 common buybacks stated as 35.1 million shares at avg $15.58, $547.3 million.",
+      "accretion": {
+        "basis": "estimate (v3 model)",
+        "reanchor": false,
+        "nav_per_share_before": 15.6142,
+        "atm_shares": 0,
+        "mnav_at_issue": 0.839,
+        "usd_per_share": {
+          "issuance": 0,
+          "buybacks": 0.0069,
+          "staking": 0.0066,
+          "other": -0.0032,
+          "total": 0.0103,
+          "actual_change": 0.54,
+          "market": 0.5297
+        },
+        "eth_per_share": {
+          "capital": 0.000032322,
+          "staking": 0.000004195,
+          "premium": 0,
+          "reanchor": 0,
+          "total": 0.000036516,
+          "actual_change": 0.000034123
+        }
+      }
     }
   ],
   "mnav_daily_ranges": {
-    "as_of": "2026-12-20",
+    "as_of": "2026-12-27",
     "source": "Intraday regular-hours mNAV: Yahoo Finance 5-minute bars, regular trading hours only (9:30 AM–4:00 PM America/New_York; pre-market and after-hours excluded): BMNR bar low/high; ETH-USD and BTC-USD midpoint (high+low)/2 of the same 5-minute bar; ORBS close of the same bar (else its latest earlier regular-hours bar that day, else its daily close). Fallback for days without cached 5-minute bars: Yahoo Finance: BMNR and ORBS regular-session daily closes; ETH-USD and BTC-USD at 4:00 PM America/New_York (hourly close of the 3:00–4:00 PM ET bar)",
     "share_basis": "point estimate (shares_outstanding) + in-the-money warrant shares (treasury-stock method at each price); the share-count range is not used",
     "past_week": {
-      "from": "2026-12-14",
-      "to": "2026-12-20",
-      "low": 0.765,
-      "high": 0.853,
-      "low_date": "2026-12-16",
-      "high_date": "2026-12-18",
-      "low_time_et": "11:15",
-      "high_time_et": "09:40",
-      "days": 5,
+      "from": "2026-12-21",
+      "to": "2026-12-27",
+      "low": 0.817,
+      "high": 0.877,
+      "low_date": "2026-12-22",
+      "high_date": "2026-12-24",
+      "low_time_et": "15:25",
+      "high_time_et": "12:35",
+      "days": 4,
       "basis": "intraday_5m_regular_hours",
-      "intraday_days": 5,
+      "intraday_days": 4,
       "close_days": 0
     },
     "past_4_weeks": {
-      "from": "2026-11-23",
-      "to": "2026-12-20",
-      "low": 0.73,
-      "high": 0.87,
-      "low_date": "2026-11-25",
-      "high_date": "2026-11-23",
-      "low_time_et": "09:45",
-      "high_time_et": "09:35",
+      "from": "2026-11-30",
+      "to": "2026-12-27",
+      "low": 0.765,
+      "high": 0.877,
+      "low_date": "2026-12-16",
+      "high_date": "2026-12-24",
+      "low_time_et": "11:15",
+      "high_time_et": "12:35",
       "days": 19,
       "basis": "intraday_5m_regular_hours",
       "intraday_days": 19,
       "close_days": 0
     },
     "past_12_weeks": {
-      "from": "2026-09-28",
-      "to": "2026-12-20",
+      "from": "2026-10-05",
+      "to": "2026-12-27",
       "low": 0.73,
-      "high": 1.047,
+      "high": 1.011,
       "low_date": "2026-11-25",
-      "high_date": "2026-09-28",
+      "high_date": "2026-10-05",
       "low_time_et": "09:45",
-      "high_time_et": "13:55",
-      "days": 59,
+      "high_time_et": "10:10",
+      "days": 58,
       "basis": "intraday_5m_regular_hours",
-      "intraday_days": 59,
+      "intraday_days": 58,
       "close_days": 0
     }
   },
   "mnav_weekly_ranges": [
-    {
-      "as_of": "2026-10-11",
-      "from": "2026-10-05",
-      "to": "2026-10-11",
-      "low": 0.955,
-      "high": 1.011,
-      "low_date": "2026-10-08",
-      "high_date": "2026-10-05",
-      "low_time_et": "09:40",
-      "high_time_et": "10:10",
-      "days": 5,
-      "basis": "intraday_5m_regular_hours",
-      "intraday_days": 5,
-      "close_days": 0
-    },
     {
       "as_of": "2026-10-18",
       "from": "2026-10-12",
@@ -14706,6 +14877,21 @@
       "days": 5,
       "basis": "intraday_5m_regular_hours",
       "intraday_days": 5,
+      "close_days": 0
+    },
+    {
+      "as_of": "2026-12-27",
+      "from": "2026-12-21",
+      "to": "2026-12-27",
+      "low": 0.817,
+      "high": 0.877,
+      "low_date": "2026-12-22",
+      "high_date": "2026-12-24",
+      "low_time_et": "15:25",
+      "high_time_et": "12:35",
+      "days": 4,
+      "basis": "intraday_5m_regular_hours",
+      "intraday_days": 4,
       "close_days": 0
     }
   ]

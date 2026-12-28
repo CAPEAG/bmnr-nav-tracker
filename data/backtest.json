@@ -1,6 +1,6 @@
 {
   "description": "Out-of-sample backtest: each interval starts from an official share count and rolls the weekly estimator forward using only the weekly releases, then compares with the next official count / ATM disclosure. Errors = estimate − official.",
-  "built": "2026-12-21T13:54:35.242Z",
+  "built": "2026-12-28T13:48:44.369Z",
   "models": {
     "v1": {
       "label": "v1 – original (Jul–Oct 2026)",
@@ -57,37 +57,37 @@
       "walkforward": true
     }
   },
-  "buyback_price_calibration_k": 1.0049,
+  "buyback_price_calibration_k": 1.003,
   "summary": {
     "v1": {
       "intervals": 6,
-      "mean_abs_error_shares": 2275750,
+      "mean_abs_error_shares": 2271888,
       "mean_abs_error_pct": 0.41,
-      "mean_error_shares": -1774564,
-      "mean_error_pct": -0.32,
+      "mean_error_shares": -1778426,
+      "mean_error_pct": -0.33,
       "within_range": 5
     },
     "v2": {
       "intervals": 6,
-      "mean_abs_error_shares": 723818,
+      "mean_abs_error_shares": 719008,
       "mean_abs_error_pct": 0.13,
-      "mean_error_shares": 481291,
+      "mean_error_shares": 476481,
       "mean_error_pct": 0.09,
       "within_range": 6
     },
     "v3": {
       "intervals": 6,
-      "mean_abs_error_shares": 912002,
+      "mean_abs_error_shares": 907191,
       "mean_abs_error_pct": 0.16,
-      "mean_error_shares": 390020,
+      "mean_error_shares": 385210,
       "mean_error_pct": 0.07,
       "within_range": 6
     },
     "v3_walkforward": {
       "intervals": 6,
-      "mean_abs_error_shares": 1520961,
+      "mean_abs_error_shares": 1516150,
       "mean_abs_error_pct": 0.27,
-      "mean_error_shares": -715852,
+      "mean_error_shares": -720663,
       "mean_error_pct": -0.11,
       "within_range": 6
     }
@@ -95,252 +95,252 @@
   "variants": {
     "v3, no carry-forward": {
       "intervals": 6,
-      "mean_abs_error_shares": 906018,
+      "mean_abs_error_shares": 902156,
       "mean_abs_error_pct": 0.16,
-      "mean_error_shares": 427441,
+      "mean_error_shares": 423579,
       "mean_error_pct": 0.08,
       "within_range": 6,
       "current": {
-        "shares": 616272005,
+        "shares": 614512223,
         "range": [
-          616185021,
-          616502497
+          614271034,
+          614904424
         ]
       }
     },
     "v3, unlimited carry": {
       "intervals": 6,
-      "mean_abs_error_shares": 912002,
+      "mean_abs_error_shares": 907191,
       "mean_abs_error_pct": 0.16,
-      "mean_error_shares": 390020,
+      "mean_error_shares": 385210,
       "mean_error_pct": 0.07,
       "within_range": 6,
       "current": {
-        "shares": 616185021,
+        "shares": 614184969,
         "range": [
-          616185021,
-          616185021
+          614184969,
+          614184969
         ]
       }
     },
     "v3, carry 2 wk / $5M": {
       "intervals": 6,
-      "mean_abs_error_shares": 912002,
+      "mean_abs_error_shares": 907191,
       "mean_abs_error_pct": 0.16,
-      "mean_error_shares": 390020,
+      "mean_error_shares": 385210,
       "mean_error_pct": 0.07,
       "within_range": 6,
       "current": {
-        "shares": 616185021,
+        "shares": 614184969,
         "range": [
-          616185021,
-          616185021
+          614184969,
+          614405689
         ]
       }
     },
     "v3, carry 3 wk / $5M": {
       "intervals": 6,
-      "mean_abs_error_shares": 912002,
+      "mean_abs_error_shares": 907191,
       "mean_abs_error_pct": 0.16,
-      "mean_error_shares": 390020,
+      "mean_error_shares": 385210,
       "mean_error_pct": 0.07,
       "within_range": 6,
       "current": {
-        "shares": 616185021,
+        "shares": 614184969,
         "range": [
-          616185021,
-          616185021
+          614184969,
+          614348450
         ]
       }
     },
     "v3, carry 4 wk / $10M": {
       "intervals": 6,
-      "mean_abs_error_shares": 912002,
+      "mean_abs_error_shares": 907191,
       "mean_abs_error_pct": 0.16,
-      "mean_error_shares": 390020,
+      "mean_error_shares": 385210,
       "mean_error_pct": 0.07,
       "within_range": 6,
       "current": {
-        "shares": 616185021,
+        "shares": 614184969,
         "range": [
-          616185021,
-          616185021
+          614184969,
+          614348450
         ]
       }
     },
     "v3, carry 8 wk / $25M": {
       "intervals": 6,
-      "mean_abs_error_shares": 912002,
+      "mean_abs_error_shares": 907191,
       "mean_abs_error_pct": 0.16,
-      "mean_error_shares": 390020,
+      "mean_error_shares": 385210,
       "mean_error_pct": 0.07,
       "within_range": 6,
       "current": {
-        "shares": 616185021,
+        "shares": 614184969,
         "range": [
-          616185021,
-          616185021
+          614184969,
+          614184969
         ]
       }
     },
     "v3 without 10-Q digital-asset timing items": {
       "intervals": 6,
-      "mean_abs_error_shares": 1760201,
+      "mean_abs_error_shares": 1755391,
       "mean_abs_error_pct": 0.32,
-      "mean_error_shares": -1448020,
+      "mean_error_shares": -1452831,
       "mean_error_pct": -0.27,
       "within_range": 6,
       "current": {
-        "shares": 616185021,
+        "shares": 614184969,
         "range": [
-          616185021,
-          616185021
+          614184969,
+          614348450
         ]
       }
     },
     "v3 but ETH = weekly avg × 1.00, no timing items": {
       "intervals": 6,
-      "mean_abs_error_shares": 1696639,
+      "mean_abs_error_shares": 1691829,
       "mean_abs_error_pct": 0.31,
-      "mean_error_shares": -1361742,
+      "mean_error_shares": -1366553,
       "mean_error_pct": -0.25,
       "within_range": 6,
       "current": {
-        "shares": 616185021,
+        "shares": 614184969,
         "range": [
-          616185021,
-          616185021
+          614184969,
+          614335852
         ]
       }
     },
     "v3 but ETH = weekly avg × 1.05, no timing items": {
       "intervals": 6,
-      "mean_abs_error_shares": 723818,
+      "mean_abs_error_shares": 719008,
       "mean_abs_error_pct": 0.13,
-      "mean_error_shares": 481291,
+      "mean_error_shares": 476481,
       "mean_error_pct": 0.09,
       "within_range": 6,
       "current": {
-        "shares": 616185021,
+        "shares": 614184969,
         "range": [
-          616185021,
-          616185021
+          614184969,
+          614417933
         ]
       }
     },
     "v3 but on-chain prices where tracked": {
       "intervals": 6,
-      "mean_abs_error_shares": 932656,
+      "mean_abs_error_shares": 927846,
       "mean_abs_error_pct": 0.17,
-      "mean_error_shares": 632221,
+      "mean_error_shares": 627411,
       "mean_error_pct": 0.12,
       "within_range": 6,
       "current": {
-        "shares": 616185021,
+        "shares": 614184969,
         "range": [
-          616185021,
-          616185021
+          614184969,
+          614348450
         ]
       }
     }
   },
   "current_estimate": {
     "v1": {
-      "shares": 616357649,
+      "shares": 614696206,
       "range": [
-        616185021,
-        616986945
+        614271034,
+        615591305
       ]
     },
     "v2": {
-      "shares": 616185021,
+      "shares": 614184969,
       "range": [
-        616185021,
-        616185021
+        614184969,
+        614184969
       ]
     },
     "v3": {
-      "shares": 616185021,
+      "shares": 614184969,
       "range": [
-        616185021,
-        616185021
+        614184969,
+        614348450
       ]
     },
     "v3_walkforward": {
-      "shares": 616185021,
+      "shares": 614184969,
       "range": [
-        616185021,
-        616185021
+        614184969,
+        614348450
       ]
     },
     "v3, no carry-forward": {
-      "shares": 616272005,
+      "shares": 614512223,
       "range": [
-        616185021,
-        616502497
+        614271034,
+        614904424
       ]
     },
     "v3, unlimited carry": {
-      "shares": 616185021,
+      "shares": 614184969,
       "range": [
-        616185021,
-        616185021
+        614184969,
+        614184969
       ]
     },
     "v3, carry 2 wk / $5M": {
-      "shares": 616185021,
+      "shares": 614184969,
       "range": [
-        616185021,
-        616185021
+        614184969,
+        614405689
       ]
     },
     "v3, carry 3 wk / $5M": {
-      "shares": 616185021,
+      "shares": 614184969,
       "range": [
-        616185021,
-        616185021
+        614184969,
+        614348450
       ]
     },
     "v3, carry 4 wk / $10M": {
-      "shares": 616185021,
+      "shares": 614184969,
       "range": [
-        616185021,
-        616185021
+        614184969,
+        614348450
       ]
     },
     "v3, carry 8 wk / $25M": {
-      "shares": 616185021,
+      "shares": 614184969,
       "range": [
-        616185021,
-        616185021
+        614184969,
+        614184969
       ]
     },
     "v3 without 10-Q digital-asset timing items": {
-      "shares": 616185021,
+      "shares": 614184969,
       "range": [
-        616185021,
-        616185021
+        614184969,
+        614348450
       ]
     },
     "v3 but ETH = weekly avg × 1.00, no timing items": {
-      "shares": 616185021,
+      "shares": 614184969,
       "range": [
-        616185021,
-        616185021
+        614184969,
+        614335852
       ]
     },
     "v3 but ETH = weekly avg × 1.05, no timing items": {
-      "shares": 616185021,
+      "shares": 614184969,
       "range": [
-        616185021,
-        616185021
+        614184969,
+        614417933
       ]
     },
     "v3 but on-chain prices where tracked": {
-      "shares": 616185021,
+      "shares": 614184969,
       "range": [
-        616185021,
-        616185021
+        614184969,
+        614348450
       ]
     }
   },
@@ -1850,253 +1850,253 @@
       ],
       "models": {
         "v1": {
-          "est_shares": 614770580,
+          "est_shares": 614747407,
           "est_range": [
-            611361689,
-            618699170
+            611350697,
+            618668861
           ],
-          "error_shares": 1503558,
-          "error_pct": 0.25,
-          "est_issued": 32321424,
+          "error_shares": 1480385,
+          "error_pct": 0.24,
+          "est_issued": 32298251,
           "est_other": 22762,
           "est_buybacks": 20800000,
           "issued_error": null,
           "issued_error_pct": null,
-          "est_proceeds_usd": 719827266,
+          "est_proceeds_usd": 719428048,
           "proceeds_error_usd": null,
           "proceeds_error_pct": null,
           "within_range": true
         },
         "v2": {
-          "est_shares": 614928916,
+          "est_shares": 614900053,
           "est_range": [
-            611615943,
-            618368176
+            611588488,
+            618337867
           ],
-          "error_shares": 1661894,
+          "error_shares": 1633031,
           "error_pct": 0.27,
-          "est_issued": 32479760,
+          "est_issued": 32450897,
           "est_other": 22762,
           "est_buybacks": 20800000,
           "issued_error": null,
           "issued_error_pct": null,
-          "est_proceeds_usd": 724518521,
+          "est_proceeds_usd": 724016360,
           "proceeds_error_usd": null,
           "proceeds_error_pct": null,
           "within_range": true
         },
         "v3": {
-          "est_shares": 614622164,
+          "est_shares": 614593301,
           "est_range": [
-            611358867,
-            618048430
+            611341964,
+            618018121
           ],
-          "error_shares": 1355142,
+          "error_shares": 1326279,
           "error_pct": 0.22,
-          "est_issued": 32173008,
+          "est_issued": 32144145,
           "est_other": 22762,
           "est_buybacks": 20800000,
           "issued_error": null,
           "issued_error_pct": null,
-          "est_proceeds_usd": 717867275,
+          "est_proceeds_usd": 717365114,
           "proceeds_error_usd": null,
           "proceeds_error_pct": null,
           "within_range": true
         },
         "v3_walkforward": {
-          "est_shares": 614244291,
+          "est_shares": 614215428,
           "est_range": [
-            610996916,
-            617782200
+            610993748,
+            617751891
           ],
-          "error_shares": 977269,
-          "error_pct": 0.16,
-          "est_issued": 31795135,
+          "error_shares": 948406,
+          "error_pct": 0.15,
+          "est_issued": 31766272,
           "est_other": 22762,
           "est_buybacks": 20800000,
           "issued_error": null,
           "issued_error_pct": null,
-          "est_proceeds_usd": 710090330,
+          "est_proceeds_usd": 709588169,
           "proceeds_error_usd": null,
           "proceeds_error_pct": null,
           "within_range": true
         },
         "v3, no carry-forward": {
-          "est_shares": 614716475,
+          "est_shares": 614693303,
           "est_range": [
-            611659445,
-            618048430
+            611645397,
+            618018121
           ],
-          "error_shares": 1449453,
-          "error_pct": 0.24,
-          "est_issued": 32267319,
+          "error_shares": 1426281,
+          "error_pct": 0.23,
+          "est_issued": 32244147,
           "est_other": 22762,
           "est_buybacks": 20800000,
           "issued_error": null,
           "issued_error_pct": null,
-          "est_proceeds_usd": 719573370,
+          "est_proceeds_usd": 719174152,
           "proceeds_error_usd": null,
           "proceeds_error_pct": null,
           "within_range": true
         },
         "v3, unlimited carry": {
-          "est_shares": 614622164,
+          "est_shares": 614593301,
           "est_range": [
-            611323712,
-            618048430
+            611296256,
+            618018121
           ],
-          "error_shares": 1355142,
+          "error_shares": 1326279,
           "error_pct": 0.22,
-          "est_issued": 32173008,
+          "est_issued": 32144145,
           "est_other": 22762,
           "est_buybacks": 20800000,
           "issued_error": null,
           "issued_error_pct": null,
-          "est_proceeds_usd": 717867275,
+          "est_proceeds_usd": 717365114,
           "proceeds_error_usd": null,
           "proceeds_error_pct": null,
           "within_range": true
         },
         "v3, carry 2 wk / $5M": {
-          "est_shares": 614622164,
+          "est_shares": 614593301,
           "est_range": [
-            611358867,
-            618048430
+            611341964,
+            618018121
           ],
-          "error_shares": 1355142,
+          "error_shares": 1326279,
           "error_pct": 0.22,
-          "est_issued": 32173008,
+          "est_issued": 32144145,
           "est_other": 22762,
           "est_buybacks": 20800000,
           "issued_error": null,
           "issued_error_pct": null,
-          "est_proceeds_usd": 717867275,
+          "est_proceeds_usd": 717365114,
           "proceeds_error_usd": null,
           "proceeds_error_pct": null,
           "within_range": true
         },
         "v3, carry 3 wk / $5M": {
-          "est_shares": 614622164,
+          "est_shares": 614593301,
           "est_range": [
-            611358867,
-            618048430
+            611341964,
+            618018121
           ],
-          "error_shares": 1355142,
+          "error_shares": 1326279,
           "error_pct": 0.22,
-          "est_issued": 32173008,
+          "est_issued": 32144145,
           "est_other": 22762,
           "est_buybacks": 20800000,
           "issued_error": null,
           "issued_error_pct": null,
-          "est_proceeds_usd": 717867275,
+          "est_proceeds_usd": 717365114,
           "proceeds_error_usd": null,
           "proceeds_error_pct": null,
           "within_range": true
         },
         "v3, carry 4 wk / $10M": {
-          "est_shares": 614622164,
+          "est_shares": 614593301,
           "est_range": [
-            611323712,
-            618048430
+            611296256,
+            618018121
           ],
-          "error_shares": 1355142,
+          "error_shares": 1326279,
           "error_pct": 0.22,
-          "est_issued": 32173008,
+          "est_issued": 32144145,
           "est_other": 22762,
           "est_buybacks": 20800000,
           "issued_error": null,
           "issued_error_pct": null,
-          "est_proceeds_usd": 717867275,
+          "est_proceeds_usd": 717365114,
           "proceeds_error_usd": null,
           "proceeds_error_pct": null,
           "within_range": true
         },
         "v3, carry 8 wk / $25M": {
-          "est_shares": 614622164,
+          "est_shares": 614593301,
           "est_range": [
-            611323712,
-            618048430
+            611296256,
+            618018121
           ],
-          "error_shares": 1355142,
+          "error_shares": 1326279,
           "error_pct": 0.22,
-          "est_issued": 32173008,
+          "est_issued": 32144145,
           "est_other": 22762,
           "est_buybacks": 20800000,
           "issued_error": null,
           "issued_error_pct": null,
-          "est_proceeds_usd": 717867275,
+          "est_proceeds_usd": 717365114,
           "proceeds_error_usd": null,
           "proceeds_error_pct": null,
           "within_range": true
         },
         "v3 without 10-Q digital-asset timing items": {
-          "est_shares": 614203566,
+          "est_shares": 614174703,
           "est_range": [
-            611055222,
-            617605614
+            611052054,
+            617575305
           ],
-          "error_shares": 936544,
+          "error_shares": 907681,
           "error_pct": 0.15,
-          "est_issued": 31754410,
+          "est_issued": 31725547,
           "est_other": 22762,
           "est_buybacks": 20800000,
           "issued_error": null,
           "issued_error_pct": null,
-          "est_proceeds_usd": 709237456,
+          "est_proceeds_usd": 708735295,
           "proceeds_error_usd": null,
           "proceeds_error_pct": null,
           "within_range": true
         },
         "v3 but ETH = weekly avg × 1.00, no timing items": {
-          "est_shares": 614271714,
+          "est_shares": 614242850,
           "est_range": [
-            611107838,
-            617672360
+            611104671,
+            617642051
           ],
-          "error_shares": 1004692,
+          "error_shares": 975828,
           "error_pct": 0.16,
-          "est_issued": 31822558,
+          "est_issued": 31793694,
           "est_other": 22762,
           "est_buybacks": 20800000,
           "issued_error": null,
           "issued_error_pct": null,
-          "est_proceeds_usd": 710668241,
+          "est_proceeds_usd": 710166080,
           "proceeds_error_usd": null,
           "proceeds_error_pct": null,
           "within_range": true
         },
         "v3 but ETH = weekly avg × 1.05, no timing items": {
-          "est_shares": 614928916,
+          "est_shares": 614900053,
           "est_range": [
-            611630938,
-            618368176
+            611614036,
+            618337867
           ],
-          "error_shares": 1661894,
+          "error_shares": 1633031,
           "error_pct": 0.27,
-          "est_issued": 32479760,
+          "est_issued": 32450897,
           "est_other": 22762,
           "est_buybacks": 20800000,
           "issued_error": null,
           "issued_error_pct": null,
-          "est_proceeds_usd": 724518521,
+          "est_proceeds_usd": 724016360,
           "proceeds_error_usd": null,
           "proceeds_error_pct": null,
           "within_range": true
         },
         "v3 but on-chain prices where tracked": {
-          "est_shares": 614645210,
+          "est_shares": 614616347,
           "est_range": [
-            611381508,
-            618067164
+            611364606,
+            618036855
           ],
-          "error_shares": 1378188,
+          "error_shares": 1349325,
           "error_pct": 0.22,
-          "est_issued": 32196054,
+          "est_issued": 32167191,
           "est_other": 22762,
           "est_buybacks": 20800000,
           "issued_error": null,
           "issued_error_pct": null,
-          "est_proceeds_usd": 718292548,
+          "est_proceeds_usd": 717790387,
           "proceeds_error_usd": null,
           "proceeds_error_pct": null,
           "within_range": true

@@ -1,28 +1,28 @@
 {
   "ticker": "BMNR",
   "company": "Bitmine Immersion Technologies, Inc.",
-  "as_of": "2026-12-20",
-  "announced": "2026-12-21",
-  "eth": 6115953,
+  "as_of": "2026-12-27",
+  "announced": "2026-12-28",
+  "eth": 6117059,
   "eth_staked": 5227037,
   "btc": 216,
-  "cash_usd": 211000000,
+  "cash_usd": 185000000,
   "orbs": {
     "shares": 100655143,
-    "reported_value_usd": 54000000,
+    "reported_value_usd": 59000000,
     "note": "Eightco Holdings (NASDAQ: ORBS) common stock. 100,655,143 shares per Bitmine's 10-Q (May 31, 2026, Note on Investment in Eightco: beneficially owned after the March 12, 2026 purchase). Bitmine's weekly releases report only the $ value (e.g. $76M on Oct 25 ≈ 100.66M × $0.755)."
   },
   "beast_usd": 186024000,
-  "shares_outstanding": 616185021,
+  "shares_outstanding": 614184969,
   "source": {
     "type": "official",
-    "sec_8k": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226057580/ex99-1.htm",
+    "sec_8k": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226058342/ex99-1.htm",
     "x_post": null,
-    "press_release": "https://www.prnewswire.com/news-releases/bitmine-immersion-technologies-bmnr-announces-eth-holdings-reach-6-116-million-tokens-and-total-crypto-and-total-cash--marketable-securities-holdings-of-9-8-billion-302972652.html"
+    "press_release": "https://www.prnewswire.com/news-releases/bitmine-immersion-technologies-bmnr-announces-eth-holdings-reach-6-117-million-tokens-and-total-crypto-and-total-cash--marketable-securities-holdings-of-10-1-billion-302975132.html"
   },
   "assumptions": {
-    "weekly_staking_yield": 0.02712,
-    "weekly_staking_yield_source": "13-week average of Bitmine's stated 7-day BMNR yields to 2026-12-20 (latest stated: 2.59%).",
+    "weekly_staking_yield": 0.02708,
+    "weekly_staking_yield_source": "13-week average of Bitmine's stated 7-day BMNR yields to 2026-12-27 (latest stated: 2.57%).",
     "share_estimation": {
       "weekly_cash_opex_usd": 1969051,
       "weekly_cash_opex_source": "Net operating cash outflow Dec 1, 2025 – Aug 31, 2026 = FY2026 operating cash flow (−$305.149M, 10-K) − Sep–Nov (−$228.356M, 10-Q Nov 30, 2025) = −$76.793M over 39 weeks = $1,969,051/wk. Same rule as before (treasury-era operating cash flow), now with the Jun–Aug quarter (−$17.557M). Already net of interest income and cash service revenue. Previously $2,278,000 (Dec–May, 26 weeks). (v1 used $3,257,538 = Mar–May G&A − SBC + cost of sales ÷ 13.)",
@@ -51,110 +51,109 @@
     "valuation_inputs": "See data/valuation.json (Bear/Base/Bull inputs with sources)."
   },
   "reference_prices": {
-    "ETH": 1518,
-    "BTC": 46406,
-    "BMNR": 12.67,
-    "ORBS": 0.5364852544097026,
-    "note": "As-of 2026-12-20: ETH per release, BTC CoinGecko, BMNR close 2026-12-18, ORBS = reported stake ÷ shares held."
+    "ETH": 1570,
+    "BTC": 49237,
+    "BMNR": 13.7,
+    "ORBS": 0.5861598150031936,
+    "note": "As-of 2026-12-27: ETH per release, BTC CoinGecko, BMNR close 2026-12-24, ORBS = reported stake ÷ shares held."
   },
   "last_week": {
-    "date": "2026-12-21",
-    "as_of": "2026-12-20",
+    "date": "2026-12-28",
+    "as_of": "2026-12-27",
     "days": 7,
-    "eth": 6115953,
-    "eth_change": 6548,
-    "eth_acquired_reported": 6548,
+    "eth": 6117059,
+    "eth_change": 1106,
+    "eth_acquired_reported": 1106,
     "eth_staked": 5227037,
-    "staking_yield_7d": 0.0259,
-    "staking_yield_used": 0.0259,
+    "staking_yield_7d": 0.0257,
+    "staking_yield_used": 0.0257,
     "staking_yield_basis": "Bitmine stated",
     "staking_yield_check": {
-      "cesr": 0.02536,
+      "cesr": 0.02512,
       "window": [
-        "2026-12-14",
-        "2026-12-20"
+        "2026-12-21",
+        "2026-12-27"
       ],
       "days": 7,
-      "min_daily": 0.02502,
-      "max_daily": 0.02553,
-      "diff_vs_stated_pt": -0.05,
+      "min_daily": 0.02479,
+      "max_daily": 0.02527,
+      "diff_vs_stated_pt": -0.06,
       "flagged": false
     },
-    "est_staking_eth": 2596,
-    "est_purchased_eth": 3952,
-    "eth_week_avg": 1453.63,
-    "eth_price_used": 1450.28,
+    "est_staking_eth": 2576,
+    "est_purchased_eth": 0,
+    "eth_week_avg": 1551.18,
+    "eth_price_used": 1547.61,
     "eth_price_basis": "assumed",
     "eth_price_source": "weekly avg × 0.9977 (pooled 10-Q factor, 4 quarters)",
     "eth_price_factor": 0.9977,
     "eth_price_range": [
-      1435.78,
-      1464.78
+      1532.13,
+      1563.08
     ],
-    "est_purchase_cost": 5731031,
-    "buyback_shares": 0,
-    "buyback_price": null,
-    "buyback_price_basis": null,
-    "buyback_cost": 0,
-    "cash_prev": 223000000,
-    "cash": 211000000,
-    "cash_change": -12000000,
-    "est_cash_opex": 2615501,
+    "est_purchase_cost": 0,
+    "buyback_shares": 2000052,
+    "buyback_price": 13.48,
+    "buyback_price_basis": "disclosed",
+    "buyback_cost": 26960701,
+    "cash_prev": 211000000,
+    "cash": 185000000,
+    "cash_change": -26000000,
+    "est_cash_opex": 1969051,
     "investments": 0,
-    "bmnp_repurchase_usd": 971217,
-    "bmnp_repurchase_shares": 10276,
+    "bmnp_repurchase_usd": 218387,
+    "bmnp_repurchase_shares": 2266,
     "disclosed_proceeds": null,
-    "est_spending": 9317749,
-    "cash_shortfall": -2682251,
+    "est_spending": 29148139,
+    "cash_shortfall": 3148139,
     "cash_shortfall_range": [
-      -5355062,
-      -9440
+      1179088,
+      5117190
     ],
-    "surplus_from_prior": 0,
+    "surplus_from_prior": 3148139,
     "funded_by_shares": 0,
     "funded_by_shares_range": [
       0,
-      0
+      2081111
     ],
-    "surplus_carried_out": 5000000,
-    "surplus_dropped": 2682251,
-    "assumed_issue_price": 11.602,
+    "surplus_carried_out": 1851861,
+    "assumed_issue_price": 13.1025,
     "bmnr_week_range": [
-      10.66,
-      12.67
+      12.73,
+      13.7
     ],
     "est_shares_issued": 0,
     "est_shares_issued_range": [
       0,
-      0
+      163481
     ],
     "other_shares_issued": 0,
-    "shares_outstanding": 616185021,
+    "shares_outstanding": 614184969,
     "shares_outstanding_range": [
-      616185021,
-      616185021
+      614184969,
+      614348450
     ],
     "shares_basis": "estimate",
     "shares_anchor": {
       "date": "2026-11-04",
       "shares": 626451021,
-      "weeks_since": 6
+      "weeks_since": 7
     },
     "btc": 216,
-    "orbs_value": 54000000,
+    "orbs_value": 59000000,
     "beast_value": 186024000,
     "other_assets_value": 60962000,
     "snapshot_prices": {
-      "ETH": 1518,
-      "BTC": 46406,
-      "BMNR": 12.67,
-      "BMNR_date": "2026-12-18"
+      "ETH": 1570,
+      "BTC": 49237,
+      "BMNR": 13.7,
+      "BMNR_date": "2026-12-24"
     },
-    "preferred_usd": 348972400,
+    "preferred_usd": 348745800,
     "debt_usd": 0,
-    "liabilities_usd": 38726576.43,
-    "common_dividend_payable_usd": 6161850.21,
-    "bmnp_dividends_accrued_usd": 184722.22,
+    "liabilities_usd": 39353103.69,
+    "common_dividend_payable_usd": 6141849.69,
+    "bmnp_dividends_accrued_usd": 831250,
     "liabilities_ex_cvi_usd": 32380000,
     "liabilities_filed_usd": 33737000,
     "cvi_warrant": {
@@ -166,13 +165,13 @@
       "vol": 0.75,
       "div": 0.0004,
       "inputs_from": "2026-08-31",
-      "as_of": "2026-12-20"
+      "as_of": "2026-12-27"
     },
     "cvi_warrant_liability": {
       "usd": 4,
       "per_warrant": 0,
-      "bmnr": 12.67,
-      "term_years": 0.252,
+      "bmnr": 13.7,
+      "term_years": 0.233,
       "inputs_from": "2026-08-31",
       "filed_value_in_effect_usd": 1357000
     },
@@ -188,63 +187,63 @@
         "strike": 10
       }
     ],
-    "tsm_shares": 1629271,
-    "per_share_shares": 617814292,
+    "tsm_shares": 1722676,
+    "per_share_shares": 615907645,
     "nav": {
-      "full": 9806026350,
-      "net": 9418327374,
-      "crypto": 9505040350,
-      "eth": 9284016654,
-      "ev": 7965679479,
-      "nav_ex_cash": 9595026350
+      "full": 10105403822,
+      "net": 9717304918,
+      "crypto": 9799417822,
+      "eth": 9603782630,
+      "ev": 8601680537,
+      "nav_ex_cash": 9920403822
     },
-    "nav_per_share": 15.24,
-    "nav_per_share_gross": 15.87,
+    "nav_per_share": 15.78,
+    "nav_per_share_gross": 16.41,
     "nav_per_share_all": {
-      "full": 15.87,
-      "net": 15.24,
-      "crypto": 15.38,
-      "eth": 15.03
+      "full": 16.41,
+      "net": 15.78,
+      "crypto": 15.91,
+      "eth": 15.59
     },
-    "mnav": 0.831,
-    "mnav_gross": 0.798,
+    "mnav": 0.868,
+    "mnav_gross": 0.835,
     "mnav_all": {
-      "full": 0.798,
-      "net": 0.831,
-      "crypto": 0.824,
-      "eth": 0.843,
-      "ev_to_nav_ex_cash": 0.83
+      "full": 0.835,
+      "net": 0.868,
+      "crypto": 0.861,
+      "eth": 0.879,
+      "ev_to_nav_ex_cash": 0.867
     },
-    "eth_per_share": 0.0099255,
-    "sec_8k": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226057580/ex99-1.htm",
+    "eth_per_share": 0.0099596,
+    "sec_8k": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226058342/ex99-1.htm",
     "x_post": null,
-    "notes": "No common-stock buyback or share issuance disclosed. Repurchased 10,276 BMNP preferred shares at avg $94.51 ($971,217), recorded as a cash use; liquidation preference reduced by 10,276 × $100 = $1,027,600 (repurchased preferred treated as retired). Stated 7-day BMNR yield 2.59% per 8-K Ex.99.1. Staked ETH unchanged at 5,227,037. Other moonshots at cost $51M unchanged. No new Form 4s on EDGAR since Dec 3. @BitMNR had not posted the holdings thread on X at update time; 8-K is the source of record.",
+    "notes": "Common buyback: release says approximately 2 million shares at avg $13.48, aggregate $26,960,700. Share count recorded as 2,000,052 = round($26,960,700 / $13.48), which reproduces the disclosed aggregate within $1 (2,000,000 x $13.48 = $26,960,000). ETH acquired not stated in the release; 1,106 is the change in reported holdings (6,117,059 - 6,115,953). Repurchased 2,266 BMNP preferred shares at avg $96.38 ($218,387), recorded as a cash use; liquidation preference reduced by 2,266 x $100 = $226,600 (repurchased preferred treated as retired). Stated 7-day BMNR yield 2.57% per 8-K Ex.99.1. Staked ETH unchanged at 5,227,037. Other moonshots at cost $51M unchanged. Beast stake $180M and Eightco/ORBS $59M as reported. No new Form 4s on EDGAR since Dec 3. @BitMNR had not posted the holdings thread on X at update time; 8-K is the source of record. Cumulative 2026 common buybacks stated as 35.1 million shares at avg $15.58, $547.3 million.",
     "accretion": {
       "basis": "estimate (v3 model)",
       "reanchor": false,
-      "nav_per_share_before": 14.6407,
+      "nav_per_share_before": 15.6142,
       "atm_shares": 0,
-      "mnav_at_issue": 0.792,
+      "mnav_at_issue": 0.839,
       "usd_per_share": {
         "issuance": 0,
-        "buybacks": 0,
-        "staking": 0.0064,
-        "other": -0.0041,
-        "total": 0.0023,
-        "actual_change": 0.39,
-        "market": 0.3877
+        "buybacks": 0.0069,
+        "staking": 0.0066,
+        "other": -0.0032,
+        "total": 0.0103,
+        "actual_change": 0.54,
+        "market": 0.5297
       },
       "eth_per_share": {
-        "capital": 0.000006398,
-        "staking": 0.000004214,
-        "premium": 1.5e-8,
+        "capital": 0.000032322,
+        "staking": 0.000004195,
+        "premium": 0,
         "reanchor": 0,
-        "total": 0.000010627,
-        "actual_change": 0.000010627
+        "total": 0.000036516,
+        "actual_change": 0.000034123
       }
     }
   },
-  "last_updated": "2026-12-21T13:54:35.233Z",
+  "last_updated": "2026-12-28T13:48:44.355Z",
   "shares_official": {
     "shares": 626451021,
     "date": "2026-11-04",
@@ -253,18 +252,18 @@
     "next_expected": "Form 10-QT for the three months ending November 30, 2026; afterwards a 10-KT for September 1–December 31, 2026 (fiscal year-end changed to December 31 per the 8-K of July 13, 2026, confirmed in the FY2026 10-K)."
   },
   "shares_outstanding_range": [
-    616185021,
-    616185021
+    614184969,
+    614348450
   ],
   "share_estimation_meta": {
-    "buyback_price_calibration_k": 1.0049,
-    "built": "2026-12-21T13:54:35.233Z"
+    "buyback_price_calibration_k": 1.003,
+    "built": "2026-12-28T13:48:44.355Z"
   },
   "preferred": {
     "series": "BMNP 9.50% Series A Perpetual Preferred Stock",
-    "shares": 3489724,
+    "shares": 3487458,
     "liquidation_pref_per_share": 100,
-    "liquidation_usd": 348972400,
+    "liquidation_usd": 348745800,
     "issued": "2026-06-10",
     "issue_price": 80,
     "net_proceeds_usd": 273800000,
@@ -272,7 +271,7 @@
     "url": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226028140/ex3-1.htm",
     "note": "Liquidation preference fixed at the $100 Stated Amount until Bitmine executes any follow-on sale of Series A shares (none on EDGAR: no 424B5 after Jun 5, 2026); thereafter the greatest of $100, the last sale price (if sold in the prior 10 trading days) and the 10-day average price. Optional redemption (Bitmine's option): 110% of $100 until Dec 10, 2027 ($385M), 105% until Jun 10, 2029, then 100%, plus accrued dividends.",
     "shares_issued": 3500000,
-    "repurchased_shares": 10276
+    "repurchased_shares": 12542
   },
   "debt_usd": 0,
   "debt_note": "No borrowings: the August 31, 2026 balance sheet has no debt or notes payable (Form 10-K filed November 10, 2026). Total liabilities $33.737M (current $20.106M), including a $1.357M CVI warrant liability, a $2.256M net deferred tax liability after a full valuation allowance, and $10.186M other non-current liabilities (Pier Two deferred consideration is about $12M fair value in total). No 8-K Item 2.03 since June 2025.",
@@ -723,7 +722,7 @@
     "vol": 0.75,
     "div": 0.0004,
     "inputs_from": "2026-08-31",
-    "as_of": "2026-12-20"
+    "as_of": "2026-12-27"
   },
   "warrants_tsm": [
     {
