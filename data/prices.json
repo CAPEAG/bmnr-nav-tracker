@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2027-01-02T01:41:13.296Z",
+  "fetched_at": "2027-01-02T02:27:30.727Z",
   "note": "Written by .github/workflows/prices.yml (scripts/fetch-prices.mjs). ORBS = Eightco Holdings (NASDAQ: ORBS) stock, not the Orbs crypto token.",
   "quotes": {
     "BMNR": {
@@ -21,13 +21,13 @@
       "source": "yahoo:query1"
     },
     "ETH": {
-      "price": 1550.3,
-      "time": "2027-01-02T01:39:57.000Z",
+      "price": 1544.74,
+      "time": "2027-01-02T02:27:19.000Z",
       "source": "coingecko"
     },
     "BTC": {
-      "price": 47220,
-      "time": "2027-01-02T01:39:57.000Z",
+      "price": 47200,
+      "time": "2027-01-02T02:27:19.000Z",
       "source": "coingecko"
     }
   }
